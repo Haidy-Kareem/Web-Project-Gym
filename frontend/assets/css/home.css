@@ -1,0 +1,199 @@
+/* Member 1: measured desktop Home through the four-photo strip.
+   Coordinates refer to the 1280px Figma frame. See docs/design-tokens.md.
+   Member 2 adds the sections below this slice; Member 3 owns the dark CSS. */
+body {
+  position: relative;
+  width: var(--frame-width);
+  margin-inline: auto;
+  background: var(--bg);
+}
+
+.site-header {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 135px;
+  z-index: 2;
+  color: #fff;
+}
+
+.site-header__inner { position: relative; height: 100%; }
+.site-header__inner::after {
+  content: "";
+  position: absolute;
+  left: 59px;
+  top: 134px;
+  width: 1162px;
+  height: 1px;
+  background: rgb(255 255 255 / 14%);
+}
+
+.site-header__logo {
+  position: absolute;
+  left: 59px;
+  top: 45px;
+  width: 111px;
+  height: 53px;
+  font: 400 40px/1 "Playfair Display SC", Georgia, serif;
+}
+
+.site-nav { position: absolute; left: 295px; top: 58px; }
+.site-nav__list {
+  display: grid;
+  grid-template-columns: 54px 63px 76px 89px 73px;
+  gap: 52.064px;
+  height: 26px;
+}
+.site-nav__link {
+  display: block;
+  font: 400 22px/25.41px "EB Garamond", Georgia, serif;
+  letter-spacing: -0.4419px;
+  color: #fff;
+  white-space: nowrap;
+}
+.site-header__book {
+  position: absolute;
+  left: 1122px;
+  top: 54px;
+  width: 99px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: #23262d;
+  font: 600 15px/25.41px var(--font-body);
+  letter-spacing: -0.4419px;
+  white-space: nowrap;
+}
+
+.hero {
+  position: relative;
+  height: 785px;
+  isolation: isolate;
+  background: #1d1d1d;
+  color: #fff;
+}
+.hero__bg, .hero::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hero__bg { object-fit: cover; z-index: -3; }
+.hero::before { content: ""; background: rgb(0 0 0 / 58%); z-index: -2; }
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 59px;
+  top: 289px;
+  width: 878px;
+  height: 236px;
+  z-index: -1;
+  background: radial-gradient(ellipse at center, rgb(0 0 0 / 9.86%) 25.5%, transparent 100%);
+}
+.hero__inner { text-align: center; }
+.hero__title, .hero__lead { position: absolute; display: grid; align-content: center; }
+.hero__title {
+  left: 119px;
+  top: 337px;
+  width: 1042px;
+  height: 31px;
+  font: 700 42px/30.0257px var(--font-display);
+  letter-spacing: 1px;
+}
+.hero__lead {
+  left: 159px;
+  top: 398px;
+  width: 961px;
+  height: 39px;
+  font: 500 21px/38.4516px var(--font-body);
+  letter-spacing: 1px;
+  color: rgb(255 255 255 / 92%);
+}
+.hero__chevron { position: absolute; left: 629px; top: 728px; width: 23px; height: 23px; }
+
+.about { height: 478px; position: relative; }
+.about__stat { position: absolute; left: 83px; top: 123px; width: 194px; height: 143.7037px; color: var(--home-stat-ink, #2c2c2c); }
+.about__stat-art { position: absolute; inset: 0; }
+.about__stat-cutouts { fill: var(--bg); }
+.about__stat-value, .about__stat-label { position: absolute; display: grid; align-content: center; }
+.about__stat-value {
+  left: 23.9506px;
+  top: 42.3128px;
+  width: 49.4979px;
+  height: 51.0947px;
+  font: 700 43.9095px/27.3924px Raleway, sans-serif;
+}
+.about__stat-label {
+  left: 86.2222px;
+  top: 55.0864px;
+  width: 90px;
+  height: 36px;
+  font: 400 16.5981px/17.7989px "Old Standard TT", Georgia, serif;
+  letter-spacing: -0.3095px;
+}
+.about__heading { position: absolute; left: 333px; top: 124px; width: 288px; height: 171px; }
+.about__eyebrow {
+  width: 95px;
+  height: 32px;
+  font: 400 17px/31.37px Raleway, sans-serif;
+  letter-spacing: 3px;
+  color: #ffa600;
+  white-space: nowrap;
+}
+.about__title {
+  position: absolute;
+  top: 45px;
+  width: 288px;
+  height: 126px;
+  display: grid;
+  align-content: center;
+  font: 700 28px/42px var(--font-display);
+  letter-spacing: -0.5456px;
+  color: var(--home-about-ink, #1d1d1d);
+}
+.about__text {
+  position: absolute;
+  left: 677px;
+  top: 100px;
+  width: 519px;
+  height: 220px;
+  color: var(--home-about-ink, #1d1d1d);
+  font: 400 16px/31.37px Raleway, sans-serif;
+}
+
+.strip { padding: 0 75px; }
+.strip__grid { display: grid; grid-template-columns: repeat(4, 254px); gap: 38px; }
+.strip__card {
+  position: relative;
+  width: 254px;
+  height: 373px;
+  isolation: isolate;
+  overflow: hidden;
+  background: #393c42;
+  --photo-overlay: 20%;
+}
+.strip__card:nth-child(3) { --photo-overlay: 38%; }
+.strip__card:nth-child(4) { --photo-overlay: 35%; }
+.strip__card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgb(0 0 0 / var(--photo-overlay));
+}
+.strip__card:nth-child(2)::before {
+  background: linear-gradient(180deg, rgb(0 0 0 / 16.2%), transparent 52%, rgb(0 0 0 / 20%)), rgb(0 0 0 / 20%);
+}
+.strip__media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.strip__label {
+  position: absolute;
+  top: 170px;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 32px;
+  color: #fff;
+  font: 400 20px/31.3701px "Old Standard TT", Georgia, serif;
+  white-space: nowrap;
+}
+
+/* Member 2: add remaining sections in the frame's order below this line. */

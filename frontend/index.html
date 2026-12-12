@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<!--
+  index.html - Home page (the Figma landing page, light theme)
+  Owner: Member 1: doctype, head, header and nav, hero, and the first card row
+  after the hero (the four-photo strip). Member 2 builds every section below the
+  strip. Member 3 owns the dark theme. Member 5 adds
+  the container ids and the script tags for home.js.
+
+  The geometry below is measured from the Figma frame, not guessed: frame 1280
+  wide, hero photo 1280 x 785, the about band 478, an 80 px text margin, and the
+  four strip cards 254 x 373 with a 38 gap and a 75 px margin.
+  docs/design-tokens.md records how each number was read and what is still
+  missing.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forge Fitness Club</title>
+  <meta name="description" content="Small-group gym classes in strength, cardio, boxing and mobility, coached by people who learn your name.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400&family=Manrope:wght@400;500;600;700&family=Old+Standard+TT&family=Playfair+Display:wght@700;800&family=Playfair+Display+SC:wght@400&family=Raleway:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+
+  <!-- Member 3: the three-line inline theme script goes here, before first paint. -->
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="index.html" aria-label="Forge Fitness Club, home">Forge</a>
+
+      <nav class="site-nav" aria-label="Main">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="index.html" aria-current="page">Home</a></li>
+          <li><a class="site-nav__link" href="classes.html">Classes</a></li>
+          <li><a class="site-nav__link" href="class-details.html">Class details</a></li>
+          <li><a class="site-nav__link" href="bookings.html">Book a class</a></li>
+          <li><a class="site-nav__link" href="manage.html">Manage</a></li>
+        </ul>
+      </nav>
+
+      <a class="site-header__book" href="bookings.html">Book Now</a>
+
+      <!-- Member 3: implement the dark theme without adding a visible Home control not in Figma. -->
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero: 1280 x 785, photo full-bleed behind the header. -->
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero__bg" src="assets/img/hero/hero-gym-floor.webp" alt="" width="1280" height="785">
+      <div class="hero__inner">
+        <h1 class="hero__title" id="hero-title">Train like the hour matters.</h1>
+        <p class="hero__lead">Small-group classes in strength, cardio, boxing and mobility.</p>
+      </div>
+      <a class="hero__chevron" href="#about" aria-label="Scroll to About Forge Fitness Club">
+        <svg width="23" height="23" viewBox="0 0 23 23" aria-hidden="true" focusable="false">
+          <path transform="translate(3.953125 7.18516)" fill="currentColor" d="M7.546875 6.026269 L13.251953 0.316699 C13.674219 -0.105566 14.357031 -0.105566 14.774804 0.316699 C15.192578 0.738965 15.192578 1.421777 14.774804 1.844043 L8.310547 8.312793 C7.901758 8.721581 7.245898 8.730566 6.823633 8.344238 L0.314453 1.848535 C0.10332 1.637402 0.0 1.358887 0.0 1.084863 C0.0 0.81084 0.10332 0.532324 0.314453 0.321192 C0.736719 -0.101074 1.419531 -0.101074 1.837304 0.321192 L7.546875 6.026269 Z"/>
+        </svg>
+      </a>
+    </section>
+
+    <!-- About band: y=785 to y=1263. -->
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="about__inner">
+        <div class="about__stat">
+          <svg class="about__stat-art" width="194" height="143.7037" viewBox="0 0 194 143.7037" aria-hidden="true">
+            <rect y="18.3613" width="194" height="106.18107" fill="#FFC964"/>
+            <g class="about__stat-cutouts">
+              <rect x="3.99177" y="21.55556" width="186.01646" height="99.79424"/>
+              <rect x="59.87654" width="75.04527" height="35.12757"/>
+              <rect x="59.87654" y="108.57615" width="75.04527" height="35.12757"/>
+            </g>
+          </svg>
+          <span class="about__stat-value">12</span>
+          <span class="about__stat-label">Classes<br>each week</span>
+        </div>
+        <div class="about__heading">
+          <p class="about__eyebrow">About Us</p>
+          <h2 class="about__title" id="about-title">Strength has a schedule.</h2>
+        </div>
+        <div class="about__text">
+          <p>Train with a coach who can help you build good form and find a pace that works for you. Pick from twelve weekly classes across eight categories, from sunrise yoga to evening Muay Thai. Choose a class, see who is coaching and when it runs, and book a spot that fits your week. Try your first session free and decide what you want to come back for.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- First card row after the hero: four cards, 254 x 373, 38 apart, 75 margin.
+         Member 5 fills this row from the API later, so each card keeps data-class-card. -->
+    <section class="strip" aria-labelledby="strip-title">
+      <h2 class="visually-hidden" id="strip-title">Class categories</h2>
+      <div class="strip__grid">
+        <article class="strip__card" data-class-card>
+          <img class="strip__media" src="assets/img/categories/cat-yoga.webp" alt="" width="254" height="373">
+          <span class="strip__label">Yoga</span>
+        </article>
+        <article class="strip__card" data-class-card>
+          <img class="strip__media" src="assets/img/categories/cat-strength.webp" alt="" width="254" height="373">
+          <span class="strip__label">Strength</span>
+        </article>
+        <article class="strip__card" data-class-card>
+          <img class="strip__media" src="assets/img/categories/cat-cardio.webp" alt="" width="254" height="373">
+          <span class="strip__label">Cardio</span>
+        </article>
+        <article class="strip__card" data-class-card>
+          <img class="strip__media" src="assets/img/categories/cat-boxing.webp" alt="" width="254" height="373">
+          <span class="strip__label">Boxing</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Member 2: every remaining section of the landing frame goes here, in the
+         frame's order: amenities grid, why-choose-us, testimonials, the service
+         offerings band, the newsletter band and the footer. -->
+  </main>
+
+  <!-- Member 5: the script tags go here, in this order: assets/js/api.js, assets/js/home.js -->
+</body>
+</html>
