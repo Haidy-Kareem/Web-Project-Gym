@@ -14,6 +14,7 @@
 -->
 <html lang="en">
 <head>
+  <!-- Photos are local files in assets/img, from Unsplash (free licence), cropped to the frame sizes. -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Forge Fitness Club</title>
@@ -52,7 +53,7 @@
   <main>
     <!-- Hero: 1280 x 785, photo full-bleed behind the header. -->
     <section class="hero" aria-labelledby="hero-title">
-      <img class="hero__bg" src="assets/img/hero/hero-gym-floor.webp" alt="" width="1280" height="785">
+      <img class="hero__bg" src="assets/img/hero/hero-gym-floor.webp" alt="" width="1280" height="785" onerror="this.onerror=null;this.src='assets/img/hero/hero-gym-floor.jpg'">
       <div class="hero__inner">
         <h1 class="hero__title" id="hero-title">Train like the hour matters.</h1>
         <p class="hero__lead">Small-group classes in strength, cardio, boxing and mobility.</p>
@@ -90,34 +91,212 @@
     </section>
 
     <!-- First card row after the hero: four cards, 254 x 373, 38 apart, 75 margin.
-         Member 5 fills this row from the API later, so each card keeps data-class-card. -->
+         assets/js/home.js (Member 5) fills the [data-class-row] cards from GET /api/classes.
+         It should replace only the photo and the label, so the card boxes never move. -->
     <section class="strip" aria-labelledby="strip-title">
       <h2 class="visually-hidden" id="strip-title">Class categories</h2>
-      <div class="strip__grid">
+      <div class="strip__grid" data-class-row>
         <article class="strip__card" data-class-card>
-          <img class="strip__media" src="assets/img/categories/cat-yoga.webp" alt="" width="254" height="373">
+          <img class="strip__media" src="assets/img/categories/cat-yoga.webp" alt="" width="254" height="373" onerror="this.onerror=null;this.src='assets/img/categories/cat-yoga.jpg'">
           <span class="strip__label">Yoga</span>
         </article>
         <article class="strip__card" data-class-card>
-          <img class="strip__media" src="assets/img/categories/cat-strength.webp" alt="" width="254" height="373">
+          <img class="strip__media" src="assets/img/categories/cat-strength.webp" alt="" width="254" height="373" onerror="this.onerror=null;this.src='assets/img/categories/cat-strength.jpg'">
           <span class="strip__label">Strength</span>
         </article>
         <article class="strip__card" data-class-card>
-          <img class="strip__media" src="assets/img/categories/cat-cardio.webp" alt="" width="254" height="373">
+          <img class="strip__media" src="assets/img/categories/cat-cardio.webp" alt="" width="254" height="373" onerror="this.onerror=null;this.src='assets/img/categories/cat-cardio.jpg'">
           <span class="strip__label">Cardio</span>
         </article>
         <article class="strip__card" data-class-card>
-          <img class="strip__media" src="assets/img/categories/cat-boxing.webp" alt="" width="254" height="373">
+          <img class="strip__media" src="assets/img/categories/cat-boxing.webp" alt="" width="254" height="373" onerror="this.onerror=null;this.src='assets/img/categories/cat-boxing.jpg'">
           <span class="strip__label">Boxing</span>
         </article>
       </div>
     </section>
 
-    <!-- Member 2: every remaining section of the landing frame goes here, in the
-         frame's order: amenities grid, why-choose-us, testimonials, the service
-         offerings band, the newsletter band and the footer. -->
+    <!-- Member 2: amenities, frame y 1636-2491. Three rows: 3 + 4 + 4 items. Text uses only facts from the copy sheet, the class table and the footer; no facilities are claimed beyond them.
+         Member 3: the dark frame only has rows 1 and 2. -->
+    <section class="amenities" aria-labelledby="amenities-title">
+      <div class="amenities__intro">
+        <p class="amenities__eyebrow">Amenities</p>
+        <h2 class="amenities__title" id="amenities-title">Everything you need to train well</h2>
+      </div>
+      <ul class="amenities__row amenities__row--1">
+        <li class="amenity">
+          <svg class="amenity__icon" viewBox="0 0 34 34" width="34" height="34" aria-hidden="true"><circle cx="17" cy="10" r="6"/><path d="M6 31a11 11 0 0 1 22 0"/></svg>
+          <h3 class="amenity__label amenity__label--display">Coached, not supervised</h3>
+          <p class="amenity__text">The coach sees your form and learns your name.</p>
+        </li>
+        <li class="amenity">
+          <svg class="amenity__icon" viewBox="0 0 34 34" width="34" height="34" aria-hidden="true"><path d="M17 29S4 22 4 13a6.5 6.5 0 0 1 13-2 6.5 6.5 0 0 1 13 2c0 9-13 16-13 16ZM8 17h5l2-4 4 8 2-4h5"/></svg>
+          <h3 class="amenity__label">First session free</h3>
+          <p class="amenity__text">Walk in, try a class, decide after.</p>
+        </li>
+        <li class="amenity">
+          <svg class="amenity__icon" viewBox="0 0 34 34" width="34" height="34" aria-hidden="true"><circle cx="17" cy="17" r="13"/><path d="M17 9v8l6 4"/></svg>
+          <h3 class="amenity__label">Opening hours</h3>
+          <p class="amenity__text">Sat to Thu 06:00-23:00, Fri 08:00-20:00.</p>
+        </li>
+      </ul>
+      <ul class="amenities__row amenities__row--2">
+        <li class="amenity">
+          <svg class="amenity__icon" viewBox="0 0 34 34" width="34" height="34" aria-hidden="true"><path d="M7 3h20v28H7ZM17 3v28M11 9h2M21 9h2M14 18v3M20 18v3"/></svg>
+          <h3 class="amenity__label">Weight room</h3>
+          <p class="amenity__text">Barbell Strength 101 and Upper Body Hypertrophy.</p>
+        </li>
+        <li class="amenity">
+          <svg class="amenity__icon" viewBox="0 0 34 34" width="34" height="34" aria-hidden="true"><path d="M9 31V4M9 6h18l-5 6 5 6H9"/></svg>
+          <h3 class="amenity__label">Studios A and B</h3>
+          <p class="amenity__text">Yoga in Studio A. HIIT Burn and Dance Cardio in Studio B.</p>
+        </li>
+        <li class="amenity">
+          <svg class="amenity__icon" viewBox="0 0 34 34" width="34" height="34" aria-hidden="true"><circle cx="17" cy="17" r="13"/><path d="M17 9v8l6 4"/></svg>
+          <h3 class="amenity__label">Cycle studio</h3>
+          <p class="amenity__text">Spin and Sweat, Wednesday at 18:00.</p>
+        </li>
+        <li class="amenity">
+          <svg class="amenity__icon" viewBox="0 0 34 34" width="34" height="34" aria-hidden="true"><path d="M17 29S4 22 4 13a6.5 6.5 0 0 1 13-2 6.5 6.5 0 0 1 13 2c0 9-13 16-13 16ZM8 17h5l2-4 4 8 2-4h5"/></svg>
+          <h3 class="amenity__label">The ring</h3>
+          <p class="amenity__text">Boxing Fundamentals and Muay Thai Conditioning.</p>
+        </li>
+      </ul>
+      <ul class="amenities__row amenities__row--3">
+        <li class="amenity">
+          <svg class="amenity__icon" viewBox="0 0 34 34" width="34" height="34" aria-hidden="true"><path d="M8 31V8a5 5 0 0 1 10 0v2M11 16a7 7 0 0 1 14 0ZM13 21v2M18 21v4M23 21v2"/></svg>
+          <h3 class="amenity__label">Pilates studio</h3>
+          <p class="amenity__text">Reformer Pilates and Core Pilates.</p>
+        </li>
+        <li class="amenity">
+          <svg class="amenity__icon" viewBox="0 0 34 34" width="34" height="34" aria-hidden="true"><path d="M7 3h20v28H7ZM17 3v28M11 9h2M21 9h2M14 18v3M20 18v3"/></svg>
+          <h3 class="amenity__label">The box</h3>
+          <p class="amenity__text">CrossFit WOD, Saturday at 09:00.</p>
+        </li>
+        <li class="amenity">
+          <svg class="amenity__icon" viewBox="0 0 34 34" width="34" height="34" aria-hidden="true"><circle cx="17" cy="10" r="6"/><path d="M6 31a11 11 0 0 1 22 0"/></svg>
+          <h3 class="amenity__label">Beginner friendly</h3>
+          <p class="amenity__text">Yoga, barbell, boxing and Pilates classes start at Beginner level.</p>
+        </li>
+        <li class="amenity">
+          <svg class="amenity__icon" viewBox="0 0 34 34" width="34" height="34" aria-hidden="true"><path d="M17 4C12 12 8 17 8 22a9 9 0 0 0 18 0c0-5-4-10-9-18Z"/><path d="M13 23a4 4 0 0 0 4 4"/></svg>
+          <h3 class="amenity__label">Bring a bottle</h3>
+          <p class="amenity__text">Trainers and a bottle. We bring the rest.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Member 2: why choose us, frame y 2491-3041. Native <details>, no script needed. -->
+    <section class="why" aria-labelledby="why-title">
+      <img class="why__photo" src="assets/img/why/why-choose-us.webp" alt="A member lifting a barbell" width="471" height="438" onerror="this.onerror=null;this.src='assets/img/why/why-choose-us.jpg'">
+      <svg class="why__award" viewBox="0 0 57 47" width="56.77" height="47.1" aria-hidden="true">
+        <circle cx="28.5" cy="21" r="11"/><path d="m22 30-3 15 9.5-5 9.5 5-3-15M12 3C1 14 1 30 14 40M45 3c11 11 11 27-2 37"/>
+      </svg>
+      <p class="why__eyebrow">Why Choose Us</p>
+      <h2 class="why__title" id="why-title">Coaching, pace and people you can trust</h2>
+      <div class="faq">
+        <details class="faq__item" name="faq">
+          <summary class="faq__question">What is included in a class?<svg class="faq__chevron" viewBox="0 0 23 23" width="23" height="23" aria-hidden="true"><path d="M5 8.5 11.5 15 18 8.5"/></svg></summary>
+          <p class="faq__answer">A coached session in a small group. Every class page shows the coach, day, time, room, level and price.</p>
+        </details>
+        <details class="faq__item" name="faq">
+          <summary class="faq__question">Do I need any experience?<svg class="faq__chevron" viewBox="0 0 23 23" width="23" height="23" aria-hidden="true"><path d="M5 8.5 11.5 15 18 8.5"/></svg></summary>
+          <p class="faq__answer">No. Every class lists its level, and several classes are marked Beginner or All levels.</p>
+        </details>
+        <details class="faq__item" name="faq">
+          <summary class="faq__question">What should I bring?<svg class="faq__chevron" viewBox="0 0 23 23" width="23" height="23" aria-hidden="true"><path d="M5 8.5 11.5 15 18 8.5"/></svg></summary>
+          <p class="faq__answer">Trainers and a bottle. We bring the rest.</p>
+        </details>
+        <details class="faq__item" name="faq" open>
+          <summary class="faq__question">How can I book?<svg class="faq__chevron" viewBox="0 0 23 23" width="23" height="23" aria-hidden="true"><path d="M5 8.5 11.5 15 18 8.5"/></svg></summary>
+          <p class="faq__answer">Choose a class, open the booking page, fill in your details and pick the day that suits you.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Member 2: testimonials, frame y 3041-3508. Card 1 is the section 12.5 member quote. Card 2 is a gym note from the 12.5 copy (CTA band), not a member review, until the team supplies a second approved quote. Arrows and dots are decorative. -->
+    <section class="quotes" aria-labelledby="quotes-title">
+      <p class="quotes__eyebrow">Testimonials</p>
+      <h2 class="quotes__title" id="quotes-title">What our members say</h2>
+      <span class="quotes__arrow quotes__arrow--prev" aria-hidden="true"><svg viewBox="0 0 35 35" width="35" height="35"><circle cx="17.5" cy="17.5" r="14.2"/><path d="M24 17.5H11M16 12l-5 5.5 5 5.5"/></svg></span>
+      <span class="quotes__arrow quotes__arrow--next" aria-hidden="true"><svg viewBox="0 0 35 35" width="35" height="35"><circle cx="17.5" cy="17.5" r="14.2"/><path d="M11 17.5h13M19 12l5 5.5-5 5.5"/></svg></span>
+      <figure class="quote quote--1">
+        <img class="quote__bg" src="assets/img/testimonials/card-bg.webp" alt="" width="542" height="229" onerror="this.onerror=null;this.src='assets/img/testimonials/card-bg.jpg'">
+        <img class="quote__avatar" src="assets/img/testimonials/avatar-a.webp" alt="" width="74" height="74">
+        <figcaption>
+          <span class="quote__name">Yara</span>
+          <span class="quote__meta"><span>Member</span><strong>since 2024</strong></span>
+          <span class="quote__time">Six-week strength block</span>
+        </figcaption>
+        <blockquote class="quote__body"><p>&ldquo;I came for the six-week strength block and stayed for the coaching. Nobody lets you lift badly here.&rdquo;</p></blockquote>
+        <span class="quote__badge" aria-hidden="true">&#9733;</span>
+      </figure>
+      <figure class="quote quote--2">
+        <img class="quote__bg" src="assets/img/testimonials/card-bg.webp" alt="" width="542" height="229" onerror="this.onerror=null;this.src='assets/img/testimonials/card-bg.jpg'">
+        <img class="quote__avatar" src="assets/img/testimonials/avatar-b.webp" alt="" width="74" height="75">
+        <figcaption>
+          <span class="quote__name">Forge Fitness Club</span>
+          <span class="quote__meta"><span>First class</span><strong>Free</strong></span>
+          <span class="quote__time">Walk in, try a class</span>
+        </figcaption>
+        <blockquote class="quote__body"><p>Your first class is free. Bring trainers and a bottle. We bring the rest.</p></blockquote>
+        <span class="quote__badge" aria-hidden="true">&#9733;</span>
+      </figure>
+      <div class="quotes__dots" aria-hidden="true"><i></i><i></i><i class="is-active"></i><i></i></div>
+    </section>
+
+    <!-- Member 2: service offerings, frame y 3508-4446. The side photos bleed off the page on purpose. -->
+    <section class="services" aria-labelledby="services-title">
+      <p class="services__eyebrow">Our Services</p>
+      <h2 class="services__title" id="services-title">Explore Our Range of Training</h2>
+      <p class="services__lead">Twelve classes across eight categories, from sunrise yoga to Thursday night Muay Thai. Pick a time and we will keep your spot.</p>
+      <img class="services__photo services__photo--left" src="assets/img/services/services-left.webp" alt="A stretch on the mat" width="451" height="317" onerror="this.onerror=null;this.src='assets/img/services/services-left.jpg'">
+      <img class="services__photo services__photo--centre" src="assets/img/services/services-centre.webp" alt="The main training floor" width="663" height="467" onerror="this.onerror=null;this.src='assets/img/services/services-centre.jpg'">
+      <img class="services__photo services__photo--right" src="assets/img/services/services-right.webp" alt="A group class in the studio" width="663" height="467" onerror="this.onerror=null;this.src='assets/img/services/services-right.jpg'">
+      <p class="services__caption">Our floor</p>
+      <span class="services__rule" aria-hidden="true"></span>
+      <a class="services__location" href="#contact">Find your<br>location</a>
+    </section>
+
+    <!-- Member 2: newsletter band, frame y 4446-4612. The footer overlaps its last 56px, as in the frame. -->
+    <section class="join" aria-labelledby="join-title">
+      <div class="join__panel">
+        <h2 class="join__text" id="join-title">Ready to start? Your first session is free.<br>Choose a class and save your spot today.</h2>
+        <a class="join__button" href="bookings.html">Book your free session</a>
+      </div>
+    </section>
   </main>
 
-  <!-- Member 5: the script tags go here, in this order: assets/js/api.js, assets/js/home.js -->
+  <!-- Member 2: footer, frame y 4612-4888. Contact details are the 12.5 copy sheet; the phone number is a placeholder. -->
+  <footer id="contact" class="site-footer">
+    <a class="site-footer__logo" href="index.html">Forge</a>
+    <ul class="site-footer__col site-footer__col--1">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="classes.html">Classes</a></li>
+      <li><a href="#about">About Us</a></li>
+    </ul>
+    <ul class="site-footer__col site-footer__col--2">
+      <li><a href="bookings.html">Book a class</a></li>
+      <li><a href="class-details.html">Class details</a></li>
+      <li><a href="manage.html">Manage</a></li>
+    </ul>
+    <address class="site-footer__contact">
+      <strong>Contact Info</strong>
+      <span class="site-footer__phone"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 1h3l1.5 4-2 1.3a9 9 0 0 0 4.2 4.2l1.3-2L15 10v3a2 2 0 0 1-2 2A12 12 0 0 1 1 3a2 2 0 0 1 2-2Z"/></svg>+20 100 000 0000 (placeholder)</span>
+      <span class="site-footer__place"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 0a5.5 5.5 0 0 0-5.500 5.500C2.500 10 8 16 8 16s5.500-6 5.500-10.500A5.500 5.500 0 0 0 8 0Zm0 7.700a2.200 2.200 0 1 1 0-4.400 2.200 2.200 0 0 1 0 4.400Z"/></svg>14 El-Horreya Road, Sidi Gaber, Alexandria</span>
+    </address>
+    <ul class="site-footer__col site-footer__col--4">
+      <li>Sat to Thu 06:00-23:00</li>
+      <li>Fri 08:00-20:00</li>
+      <li>hello@forgefitness.example</li>
+    </ul>
+    <p class="site-footer__copy">&copy; 2026 Forge Fitness Club. All Rights Reserved.</p>
+    <div class="site-footer__social" aria-hidden="true">
+      <span><svg viewBox="0 0 20 20" width="18" height="18"><path d="M3 4h14v10H9l-4 3v-3H3Z"/></svg></span>
+      <span><svg viewBox="0 0 20 20" width="20" height="20"><path d="M3 6h3l2-2h4l2 2h3v10H3Z"/><circle cx="10" cy="11" r="3"/></svg></span>
+      <span><svg viewBox="0 0 20 20" width="20" height="20"><circle cx="10" cy="10" r="7"/><path d="M3 10h14M10 3c-4 4-4 10 0 14M10 3c4 4 4 10 0 14"/></svg></span>
+    </div>
+  </footer>
+
+  <!-- Member 5: the script tags go here. -->
 </body>
 </html>

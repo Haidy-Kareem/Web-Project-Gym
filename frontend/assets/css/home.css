@@ -197,3 +197,140 @@ body {
 }
 
 /* Member 2: add remaining sections in the frame's order below this line. */
+
+/* ---- Member 2: everything below the strip -------------------------------
+   Sections have the frame's exact heights; children sit at frame coordinates.
+   1636 + 855 + 550 + 467 + 938 + 166 + 276 = 4888.
+   Member 3: override the --home-* variables under [data-theme="dark"]. */
+
+/* Below the frame width the page scrolls; at 1280 a vertical scrollbar takes
+   about 17px, so clip that much of the empty right margin instead. */
+@media (min-width: 1240px) { html { overflow-x: clip; } }
+
+.amenities, .why, .quotes, .services, .join, .site-footer { position: relative; color: var(--home-ink, #1d1d1d); font-family: var(--font-accent); }
+.amenities > *, .why > *, .quotes > *, .services > *, .site-footer > * { position: absolute; }
+.amenities__eyebrow, .why__eyebrow, .quotes__eyebrow, .services__eyebrow { color: #ffa600; font: 400 17px/31.37px var(--font-accent); letter-spacing: 3px; white-space: nowrap; }
+.why__title, .quotes__title, .services__title, .amenities__title { font-family: var(--font-display); font-weight: 700; }
+
+/* Amenities: y 1636-2491 */
+.amenities { height: 855px; }
+.amenities__intro { left: 80px; top: 120.29px; width: 265px; }
+.amenities__eyebrow { font-size: 14.917px; line-height: 27.53px; letter-spacing: 2.632px; }
+.amenities__title { position: absolute; top: 45.71px; width: 265px; font-size: 22.815px; line-height: 36.85px; letter-spacing: -0.479px; color: var(--home-muted-ink, #1d1d1d); }
+.amenities__row { display: flex; gap: 9px; color: var(--home-muted-ink, #1d1d1d); }
+.amenities__row--1 { left: 357px; top: 112px; gap: 6px; }
+.amenities__row--2 { left: 70px; top: 339px; }
+.amenities__row--3 { left: 70px; top: 585px; }
+.amenity { position: relative; width: 278px; height: 139px; text-align: center; }
+.amenity__icon { position: absolute; left: 122px; top: 0; fill: none; stroke: var(--brand); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.amenity__label { position: absolute; top: 41px; width: 278px; font-size: 16px; line-height: 31.37px; }
+.amenity__label--display { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; }
+.amenity__text { position: absolute; left: 23.5px; top: 80px; width: 231px; font-size: 10px; line-height: 19px; }
+
+/* Why choose us: y 2491-3041 */
+.why { height: 550px; }
+.why__photo { left: 70px; top: 0; width: 471px; height: 438px; object-fit: cover; }
+.why__award { left: 460px; top: 28px; fill: none; stroke: var(--home-award, var(--brand)); stroke-width: 2.5; stroke-linecap: round; }
+.why__eyebrow { left: 590px; top: 0; }
+.why__title { left: 590px; top: 49px; width: 622px; font-size: 28px; line-height: 31.37px; }
+.faq { left: 588px; top: 105px; width: 622px; display: grid; gap: 20px; }
+.faq__item { height: 52px; padding: 10px 11px; background: var(--home-row, rgb(120 120 120 / 9%)); overflow: hidden; }
+.faq__item[open] { height: 117px; }
+.faq__question { position: relative; display: block; height: 32px; padding-left: 13px; font-size: 15px; line-height: 31.37px; cursor: pointer; list-style: none; }
+.faq__question::-webkit-details-marker { display: none; }
+.faq__chevron { position: absolute; left: 555px; top: 4.5px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.faq__item[open] .faq__chevron { transform: rotate(-90deg); }
+.faq__answer { width: 558px; margin: 9px 0 0 13px; color: #b6b6b6; font-size: 13px; line-height: 22px; }
+
+/* Testimonials: y 3041-3508 */
+.quotes { height: 467px; }
+.quotes__eyebrow { left: 80px; top: 0; }
+.quotes__title { left: 80px; top: 49px; font-size: 26px; line-height: 31.37px; }
+.quotes__arrow { top: 39px; width: 35px; height: 35px; fill: none; stroke: var(--home-control, var(--brand)); stroke-width: 2; }
+.quotes__arrow--prev { left: 1115px; }
+.quotes__arrow--next { left: 1165px; }
+.quote { top: 105px; width: 542px; height: 229px; background: var(--home-card, rgb(29 29 29 / 3%)); isolation: isolate; }
+.quote--1 { left: 80px; }
+.quote--2 { left: 658px; }
+.quote > *, .quote figcaption > * { position: absolute; }
+.quote__bg { inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .08; z-index: -1; }
+.quote__avatar { left: 18.56px; top: 27.83px; width: 74.22px; height: 74.22px; border-radius: 50%; border: 1.86px solid #1d1d1d; box-shadow: 0 7.42px 7.42px rgb(0 0 0 / 8%); }
+.quote--2 .quote__avatar { height: 75px; border: 2px solid #c6c6c6; box-shadow: 0 8px 8px rgb(0 0 0 / 8%); }
+.quote figcaption { inset: 27.83px auto auto 118.76px; }
+.quote__name { top: 0; font: 700 24.83px/27.83px var(--font-body); white-space: nowrap; }
+.quote__meta { top: 35.42px; width: 170px; height: 28px; font-size: 13.916px; line-height: 27.83px; }
+.quote__meta strong { position: absolute; left: 84.42px; font-size: 14.844px; }
+.quote__stars { top: 73.8px; display: flex; fill: var(--brand); }
+.quote__time { left: 87.21px; top: 66.2px; font: 400 11.133px/27.83px var(--font-body); white-space: nowrap; }
+.quote__body { left: 119px; top: 138px; width: 384px; font-size: 14.41px; line-height: 30px; }
+.quote--2 .quote__body { top: 136px; font-family: var(--font-body); font-weight: 500; }
+.quote__badge { left: 479px; top: 20px; width: 43px; height: 43px; display: grid; place-items: center; border-radius: 21.5px; background: #fff; border: .67px solid var(--home-badge-line, #1d1d1d); color: var(--brand); font-size: 20px; }
+.quotes__dots { left: 589.5px; top: 376px; display: flex; gap: 10px; }
+.quotes__dots i { width: 11px; height: 11px; border-radius: 5.5px; background: var(--home-control, var(--brand)); opacity: .21; }
+.quotes__dots i.is-active { width: 37px; opacity: 1; }
+
+/* Service offerings: y 3508-4446. overflow trims the bleeding photos. */
+.services { height: 938px; overflow: hidden; }
+.services__eyebrow { left: 80px; top: 0; }
+.services__title { left: 80px; top: 49px; font-size: 26px; line-height: 31.37px; }
+.services__lead { left: 80px; top: 101px; width: 1120px; font-size: 16px; line-height: 27px; }
+.services__photo { max-width: none; object-fit: cover; }
+.services__photo--left { left: -344px; top: 502px; width: 451px; height: 317px; filter: brightness(.8); }
+.services__photo--centre { left: 398px; top: 274px; width: 663px; height: 467px; }
+.services__photo--right { left: 1173px; top: 337px; width: 663px; height: 467px; filter: brightness(.8); }
+.services__caption { left: 247px; top: 381px; width: 262px; height: 67px; display: grid; align-content: center; color: var(--home-caption, #9e9d9d); font-size: 48px; line-height: 19px; white-space: nowrap; }
+.services__rule { left: 67px; top: 653px; width: 1133px; height: 1px; background: var(--home-ink, #1d1d1d); }
+.services__rule::after { content: ""; position: absolute; left: 237px; top: -4px; width: 29px; height: 7px; background: inherit; }
+.services__location { left: 126px; top: 721px; width: 159px; font: 700 26px/31.37px var(--font-display); color: var(--home-faint-ink, rgb(29 29 29 / 56%)); }
+
+/* Newsletter: y 4446-4612 */
+.join { height: 166px; }
+.join__panel { position: absolute; left: 112px; top: 0; width: 1056px; height: 222px; border-radius: 10px; background: var(--home-panel, rgb(29 29 29 / 10%)); }
+.join__text { position: absolute; left: 56px; top: 50px; width: 506px; font-size: 16px; line-height: 33px; }
+.join__button { position: absolute; left: 663.5px; top: 62px; width: 350px; height: 42px; display: grid; place-items: center; background: var(--home-button, #1d1d1d); color: var(--home-button-ink, #fff); font: 600 15px/25.41px var(--font-body); }
+
+/* Footer: y 4612-4888, the same in both themes */
+.site-footer { height: 276px; background: #fff; color: var(--ink-footer); font: 400 16px/22px var(--font-body); z-index: 1; }
+.site-footer::after { content: ""; position: absolute; left: 0; top: 189px; width: 1280px; height: 87px; background: #23262d; }
+.site-footer__logo { left: 70px; top: 68px; width: 111px; height: 53px; font: 400 40px/53px "Playfair Display SC", Georgia, serif; }
+.site-footer__col { top: 38px; display: grid; grid-auto-rows: 22px; row-gap: 24px; white-space: nowrap; }
+.site-footer__col--1 { left: 321px; }
+.site-footer__col--2 { left: 484px; }
+.site-footer__col--4 { left: 1006px; }
+.site-footer__col:not(.site-footer__col--4) li { position: relative; }
+.site-footer__col:not(.site-footer__col--4) li::before { content: ""; position: absolute; left: -19px; top: 9px; width: 4px; height: 4px; background: var(--ink-footer); }
+.site-footer__contact { left: 673px; top: 38px; width: 220px; height: 114px; font-style: normal; white-space: nowrap; }
+.site-footer__contact > * { position: absolute; left: 0; }
+.site-footer__contact span { left: 20px; }
+.site-footer__contact span::before { content: ""; position: absolute; left: -22px; top: 4px; width: 12px; height: 12px; border: 2px solid var(--ink-footer); border-radius: 50%; }
+.site-footer__phone { top: 46px; }
+.site-footer__place { top: 92px; }
+.site-footer__copy { left: 70px; top: 220px; z-index: 1; color: var(--ink-copyright); font-size: 20px; line-height: 27px; }
+.site-footer__social { left: 1082.6px; top: 212px; display: flex; gap: 7.52px; z-index: 1; }
+.site-footer__social span { width: 40.78px; height: 40.78px; display: grid; place-items: center; border-radius: 50%; background: #fff; color: #23262d; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.quote__stars svg { flex: none; max-width: none; }
+
+/* ---- Checked against the Figma light frame ------------------------------ */
+.amenity__label { font-family: var(--font-display); font-weight: 700; }
+.amenity__text { font-family: var(--font-body); }
+.faq, .join__text { font-family: var(--font-body); }
+.faq__answer { color: var(--home-answer, #1d1d1d); }
+.quotes__arrow { fill: none; stroke: var(--home-arrow-ink, #fff); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.quotes__arrow circle { fill: var(--home-control, #1d1d1d); stroke: none; }
+.quotes__dots i { background: var(--home-control, #1d1d1d); }
+.quote__badge { background: #1d1d1d; border: 0; color: #fff; font-size: 19px; }
+.services__caption { font-family: var(--font-display); font-weight: 700; }
+.site-footer__col--4 li { position: relative; }
+.site-footer__col--4 li::before { content: ""; position: absolute; left: -19px; top: 9px; width: 4px; height: 4px; background: var(--ink-footer); }
+.site-footer__contact span { left: 0; }
+.site-footer__contact span::before { content: none; }
+.site-footer__contact svg { display: inline-block; margin-right: 8px; fill: currentColor; vertical-align: -1px; }
+
+/* Hover states for the lower sections */
+.services__location:hover { color: var(--brand); }
+.join__button:hover { background: var(--brand); color: #1d1d1d; }
+.site-footer a:hover { text-decoration: underline; }
+
+
+/* Member 2: the 12.5 address is longer than the old placeholder, so it wraps inside its column. */
+.site-footer__place { top: 82px; width: 290px; line-height: 22px; white-space: normal; }
