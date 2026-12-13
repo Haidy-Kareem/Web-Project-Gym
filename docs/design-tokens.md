@@ -265,3 +265,45 @@ All photos use fill mode FILL, which is a cover crop. The hero carries a #000000
 - The hero and About display headings use Playfair Display as a substitute for Roslindale Deck Narrow Bold; no licensed web font for Roslindale was supplied. The other fonts load from Google Fonts.
 - The generic chip radius, narrow container width and ink on orange are project CSS defaults, not measurements. No hero search or decorative pills on Home. Later class filtering belongs on Classes.
 - The hero and four gym photo files are not in the archive. The exact slots and paths are ready, but a visual match with finished gym photography cannot be verified yet. Member 2's sections and Member 3's dark CSS are intentionally unfinished; 4888 px is the full reference frame, not the height of this starter slice.
+
+## 11. Light and dark colour table (Member 3)
+
+| Token | Light | Dark |
+| --- | --- | --- |
+| --bg | #f7f7f7 | #23262d |
+| --surface | #ffffff | #393c42 |
+| --surface-2 | #ececec | #373a40 |
+| --ink | #1d1d1d | #ffffff |
+| --ink-muted | #5b5f66 | #b6b6b6 |
+| --line | #e2e2e2 | rgb(255 255 255 / 14%) |
+| --brand | #fea500 | #fea500 |
+| --brand-ink | #23262d | #23262d |
+| --brand-soft | #fbe7e1 | not in the frame, keeps light value |
+| --success | #1f7a4d | not in the frame, keeps light value |
+| --danger | #b3261e | not in the frame, keeps light value |
+| --focus | #1d4ed8 | not in the frame, keeps light value |
+| --ink-footer | #393c42 | #393c42 |
+| --ink-copyright | #cfcfcf | #cfcfcf |
+| --brand-alt | #ffa600 | #ffa600 |
+| --shadow | 0 1px 2px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.06) | not in the frame, keeps light value |
+
+| Home variable | Light (home.css) | Dark |
+| --- | --- | --- |
+| --home-ink | #1d1d1d | #ffffff |
+| --home-muted-ink | #1d1d1d | #ececec |
+| --home-about-ink | #1d1d1d | #f5f5f5 |
+| --home-stat-ink | #2c2c2c | #ffffff |
+| --home-award | var(--brand) | #ffffff |
+| --home-row | rgb(120 120 120 / 9%) | rgb(255 255 255 / 9%) |
+| --home-answer | #1d1d1d | #b6b6b6 |
+| --home-card | rgb(29 29 29 / 3%) | rgb(255 255 255 / 24%) |
+| --home-badge-line | #1d1d1d | #eaeaea |
+| --home-control | var(--brand) | #ffffff |
+| --home-arrow-ink | #fff | #23262d |
+| --home-caption | #9e9d9d | #ffffff |
+| --home-faint-ink | rgb(29 29 29 / 56%) | rgb(255 255 255 / 56%) |
+| --home-panel | rgb(29 29 29 / 10%) | rgb(255 255 255 / 10%) |
+| --home-button | #1d1d1d | #ffffff |
+| --home-button-ink | #fff | #000000 |
+
+`--surface` in dark uses the newsletter panel colour. The frame's footer and header button stay white in both themes, but cards on the team's own pages need a dark fill behind white text.

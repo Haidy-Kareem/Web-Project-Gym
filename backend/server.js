@@ -10,6 +10,7 @@ import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import mongoose from 'mongoose';
+import Class, { CATEGORIES, LEVELS, DAYS } from './models/Class.js'; // Member 3
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -39,6 +40,111 @@ app.get('/api/health', (req, res) => {
 //   PUT    /api/classes/:id
 //   DELETE /api/classes/:id
 // ---------------------------------------------------------------------------
+
+// ===== CLASS ROUTES (Member 3) =====
+
+// Only these body fields are copied into a class; anything else is ignored.
+const CLASS_FIELDS = [
+  'name', 'category', 'level', 'coach', 'day', 'startTime', 'durationMinutes',
+  'price', 'capacity', 'room', 'description', 'image', 'isActive',
+];
+
+const fail = (res, status, error, field) => res.status(status).json({ error, field });
+
+const pickClass = (body = {}) =>
+  Object.fromEntries(CLASS_FIELDS.filter((key) => body[key] !== undefined).map((key) => [key, body[key]]));
+
+// Returns the first failure as { error, field }, or null. The rules are the ones in
+// the Class model (docs/models.md), checked in the order of that table.
+function validateClass(body) {
+  const failure = new Class(body).validateSync();
+  if (!failure) return null;
+  const field = CLASS_FIELDS.find((key) => failure.errors[key]);
+  return { error: failure.errors[field].message, field };
+}
+
+// A rejected promise becomes a JSON 500 (or 400 for a repeated name), never a crash.
+const asyncRoute = (handler) => async (req, res) => {
+  try {
+    await handler(req, res);
+  } catch (error) {
+    if (error.code === 11000) return fail(res, 400, 'A class with this name already exists', 'name');
+    console.error(error);
+    return fail(res, 500, 'Unexpected server error', null);
+  }
+};
+
+// A malformed id is rejected before it reaches MongoDB.
+function checkId(req, res, next) {
+  if (!mongoose.isValidObjectId(req.params.id)) return fail(res, 400, 'Invalid class id', 'id');
+  next();
+}
+
+const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+const byDayThenTime = (a, b) =>
+  DAYS.indexOf(a.day) - DAYS.indexOf(b.day) || a.startTime.localeCompare(b.startTime) || a.name.localeCompare(b.name);
+
+// ?sort=price: cheapest first, and equal prices stay in week order.
+const byPrice = (a, b) => a.price - b.price || byDayThenTime(a, b);
+
+app.get('/api/classes', asyncRoute(async (req, res) => {
+  const filter = {};
+  const allowed = { category: CATEGORIES, level: LEVELS, day: DAYS };
+
+  for (const [key, values] of Object.entries(allowed)) {
+    const value = req.query[key];
+    if (value === undefined || value === '') continue;
+    if (!values.includes(value)) return fail(res, 400, `${key} must be one of: ${values.join(', ')}`, key);
+    filter[key] = value;
+  }
+
+  const { sort } = req.query;
+  if (sort !== undefined && sort !== '' && sort !== 'price') return fail(res, 400, 'sort must be: price', 'sort');
+
+  const { q } = req.query;
+  if (q !== undefined && q !== '') {
+    if (typeof q !== 'string') return fail(res, 400, 'q must be a single text value', 'q');
+    const pattern = new RegExp(escapeRegex(q.trim()), 'i');
+    filter.$or = [{ name: pattern }, { coach: pattern }];
+  }
+
+  const classes = await Class.find(filter).lean();
+  res.json(classes.sort(sort === 'price' ? byPrice : byDayThenTime));
+}));
+
+app.get('/api/classes/:id', checkId, asyncRoute(async (req, res) => {
+  const found = await Class.findById(req.params.id).lean();
+  if (!found) return fail(res, 404, 'Class not found', 'id');
+  res.json(found);
+}));
+
+app.post('/api/classes', asyncRoute(async (req, res) => {
+  const data = pickClass(req.body);
+  const problem = validateClass(data);
+  if (problem) return fail(res, 400, problem.error, problem.field);
+  const created = await Class.create(data);
+  res.status(201).json(created);
+}));
+
+// PUT takes any subset of the fields: they are laid over the stored class and the
+// result is checked with the same validateClass as POST.
+app.put('/api/classes/:id', checkId, asyncRoute(async (req, res) => {
+  const current = await Class.findById(req.params.id).lean();
+  if (!current) return fail(res, 404, 'Class not found', 'id');
+  const changes = pickClass(req.body);
+  const problem = validateClass({ ...pickClass(current), ...changes });
+  if (problem) return fail(res, 400, problem.error, problem.field);
+  const updated = await Class.findByIdAndUpdate(req.params.id, changes, { new: true, runValidators: true });
+  if (!updated) return fail(res, 404, 'Class not found', 'id');
+  res.json(updated);
+}));
+
+app.delete('/api/classes/:id', checkId, asyncRoute(async (req, res) => {
+  const removed = await Class.findByIdAndDelete(req.params.id);
+  if (!removed) return fail(res, 404, 'Class not found', 'id');
+  res.json({ message: 'Class deleted', id: req.params.id });
+}));
 
 // ---------------------------------------------------------------------------
 // Member 4: the two booking routes go in this block.
