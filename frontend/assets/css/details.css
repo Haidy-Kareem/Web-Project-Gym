@@ -19,3 +19,7 @@
 .details__status { padding: 175px 24px 64px; text-align: center; color: var(--ink-muted); }
 .details__status[hidden] { display: none; }
 .details__notfound { max-width: 1200px; margin: 0 auto; padding: 175px 24px 64px; }
+
+/* Member 5: a single related card keeps the size of one column. */
+.details__related { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.details__related .card__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
