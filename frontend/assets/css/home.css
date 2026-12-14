@@ -334,3 +334,7 @@ body {
 
 /* Member 2: the 12.5 address is longer than the old placeholder, so it wraps inside its column. */
 .site-footer__place { top: 82px; width: 290px; line-height: 22px; white-space: normal; }
+
+/* Member 5: home.js loading and error message. Absolute, so nothing moves. */
+.strip__grid { position: relative; }
+.strip__message { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); padding: 8px 16px; background: #23262d; color: #fff; white-space: nowrap; }

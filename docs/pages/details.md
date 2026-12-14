@@ -1,5 +1,9 @@
-# details page
+# Class details page (Member 5)
 
-Owner: Member 5 (the Class details page). Empty on purpose.
+Shows: wide class photo, breadcrumb, name, category and level tags, facts grid, description, what to bring, coach block, Book button (`bookings.html?class=<id>`) and three related classes.
 
-Fill this with what the page shows, section by section, and which API fields each part needs.
+API fields: `_id`, `name`, `category`, `level`, `coach`, `day`, `startTime`, `durationMinutes`, `price`, `capacity`, `room`, `description`, `image`.
+
+- The wide photo is the `image` path with `.webp` replaced by `-wide.webp`.
+- The coach photo is `assets/img/coaches/coach-<first>-<last>.webp`.
+- The "what to bring" list is fixed text; the model has no field for it.

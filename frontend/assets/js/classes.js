@@ -1,28 +1,19 @@
-const API_URL = "http://localhost:3000/api/classes";
+// classes.js - Classes page (Member 5). Data comes from GET /api/classes through api.js.
+// The server does the filtering, and the filters are kept in the URL so a reload keeps them.
+(function () {
+    const byId = (id) => document.getElementById(id);
+    const grid = byId("classes-grid");
+    const count = byId("result-count");
+    const level = byId("level-filter");
+    const search = byId("class-search");
+    const empty = byId("classes-empty");
+    const loading = byId("classes-loading");
+    const errorBox = byId("classes-error");
+    const chips = document.querySelectorAll("[data-category]");
 
-function initializeClassesPage() {
-    const classesGrid = document.getElementById("classes-grid");
-    const resultCount = document.getElementById("result-count");
-
-    const levelFilter = document.getElementById("level-filter");
-    const searchInput = document.getElementById("class-search");
-
-    const clearButton = document.getElementById("clear-filters");
-    const emptyClearButton = document.getElementById("empty-clear-filters");
-
-    const emptyState = document.getElementById("classes-empty");
-    const loadingState = document.getElementById("classes-loading");
-    const errorState = document.getElementById("classes-error");
-
-    const categoryButtons = document.querySelectorAll("[data-category]");
-
-    let allClasses = [];
-    let selectedCategory = "all";
-
-    if (!classesGrid) {
-        console.error("Error: classes-grid element was not found.");
-        return;
-    }
+    let category = "all";
+    let latest = 0; // ignores answers that arrive after a newer request
+    let typing;
 
     function escapeHTML(value) {
         return String(value ?? "").replace(/[&<>"']/g, character => {
@@ -115,174 +106,69 @@ function initializeClassesPage() {
         `;
     }
 
-    function renderClasses(classes) {
-        classesGrid.innerHTML = classes.map(createClassCard).join("");
-
-        if (resultCount) {
-            resultCount.textContent = classes.length;
-        }
-
-        if (emptyState) {
-            emptyState.hidden = classes.length !== 0;
-        }
-
-        classesGrid.hidden = classes.length === 0;
-    }
-
-    function filterClasses() {
-        const searchValue = searchInput
-            ? searchInput.value.trim().toLowerCase()
-            : "";
-
-        const selectedLevel = levelFilter
-            ? levelFilter.value
-            : "all";
-
-        const filteredClasses = allClasses.filter(classItem => {
-            const category = String(classItem.category ?? "").toLowerCase();
-            const level = String(classItem.level ?? "").toLowerCase();
-            const name = String(classItem.name ?? "").toLowerCase();
-            const coach = String(classItem.coach ?? "").toLowerCase();
-
-            const matchesCategory =
-                selectedCategory === "all" ||
-                category === selectedCategory.toLowerCase();
-
-            const matchesLevel =
-                selectedLevel === "all" ||
-                level === selectedLevel.toLowerCase();
-
-            const matchesSearch =
-                name.includes(searchValue) ||
-                coach.includes(searchValue) ||
-                category.includes(searchValue);
-
-            return matchesCategory && matchesLevel && matchesSearch;
+    function markChips() {
+        chips.forEach((chip) => {
+            const active = chip.dataset.category === category;
+            chip.classList.toggle("is-active", active);
+            chip.setAttribute("aria-pressed", String(active));
         });
-
-        renderClasses(filteredClasses);
     }
 
-    function clearFilters() {
-        selectedCategory = "all";
+    async function load() {
+        const params = new URLSearchParams();
+        if (category !== "all") params.set("category", category);
+        if (level.value !== "all") params.set("level", level.value);
+        if (search.value.trim()) params.set("q", search.value.trim());
 
-        if (levelFilter) {
-            levelFilter.value = "all";
-        }
+        const query = params.toString() ? "?" + params : "";
+        history.replaceState(null, "", location.pathname + query);
 
-        if (searchInput) {
-            searchInput.value = "";
-        }
+        const mine = ++latest;
+        loading.hidden = false;
+        empty.hidden = errorBox.hidden = true;
 
-        categoryButtons.forEach(button => {
-            const isAll = button.dataset.category === "all";
-
-            button.classList.toggle("is-active", isAll);
-            button.setAttribute("aria-pressed", String(isAll));
-        });
-
-        filterClasses();
-    }
-
-    async function loadClasses() {
         try {
-            if (loadingState) {
-                loadingState.hidden = false;
-            }
-
-            if (errorState) {
-                errorState.hidden = true;
-            }
-
-            if (emptyState) {
-                emptyState.hidden = true;
-            }
-
-            classesGrid.hidden = true;
-
-            const response = await fetch(API_URL);
-
-            if (!response.ok) {
-                throw new Error(`Server error: ${response.status}`);
-            }
-
-            const data = await response.json();
-
-            if (Array.isArray(data)) {
-                allClasses = data;
-            } else if (Array.isArray(data.classes)) {
-                allClasses = data.classes;
-            } else if (Array.isArray(data.data)) {
-                allClasses = data.data;
-            } else {
-                throw new Error("Invalid classes response");
-            }
-
-            allClasses = allClasses.filter(
-                classItem => classItem && classItem.isActive !== false
-            );
-
-            if (loadingState) {
-                loadingState.hidden = true;
-            }
-
-            filterClasses();
-
-            console.log("Classes loaded successfully:", allClasses.length);
-
+            const classes = await getJSON("/classes" + query);
+            if (mine !== latest) return;
+            grid.innerHTML = classes.map(createClassCard).join("");
+            count.textContent = classes.length;
+            empty.hidden = classes.length !== 0;
         } catch (error) {
-            console.error("Error loading classes:", error);
-
-            if (loadingState) {
-                loadingState.hidden = true;
-            }
-
-            classesGrid.hidden = true;
-
-            if (errorState) {
-                errorState.hidden = false;
-            }
+            if (mine !== latest) return;
+            grid.innerHTML = "";
+            count.textContent = 0;
+            errorBox.textContent = error.message + " Refresh the page to try again.";
+            errorBox.hidden = false;
         }
+        loading.hidden = true;
     }
 
-    categoryButtons.forEach(button => {
-        button.addEventListener("click", () => {
-            selectedCategory = button.dataset.category || "all";
+    function clear() {
+        category = "all";
+        level.value = "all";
+        search.value = "";
+        markChips();
+        load();
+    }
 
-            categoryButtons.forEach(item => {
-                const isActive = item === button;
-
-                item.classList.toggle("is-active", isActive);
-                item.setAttribute("aria-pressed", String(isActive));
-            });
-
-            filterClasses();
-        });
+    chips.forEach((chip) => chip.addEventListener("click", () => {
+        category = chip.dataset.category;
+        markChips();
+        load();
+    }));
+    level.addEventListener("change", load);
+    search.addEventListener("input", () => {
+        clearTimeout(typing);
+        typing = setTimeout(load, 300); // wait until the visitor stops typing
     });
+    byId("clear-filters").addEventListener("click", clear);
+    byId("empty-clear-filters").addEventListener("click", clear);
 
-    if (levelFilter) {
-        levelFilter.addEventListener("change", filterClasses);
-    }
-
-    if (searchInput) {
-        searchInput.addEventListener("input", filterClasses);
-    }
-
-    if (clearButton) {
-        clearButton.addEventListener("click", clearFilters);
-    }
-
-    if (emptyClearButton) {
-        emptyClearButton.addEventListener("click", clearFilters);
-    }
-
-    window.loadClasses = loadClasses;
-
-    loadClasses();
-}
-
-if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initializeClassesPage);
-} else {
-    initializeClassesPage();
-}
+    // restore the filters from the address bar
+    const saved = new URLSearchParams(location.search);
+    category = saved.get("category") || "all";
+    level.value = saved.get("level") || "all";
+    search.value = saved.get("q") || "";
+    markChips();
+    load();
+})();

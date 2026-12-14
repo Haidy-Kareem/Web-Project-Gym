@@ -1,2 +1,13 @@
-/* details.css - owner: Member 5 (the Class details page). Empty on purpose.
-   Only the page-specific rules; the cards reuse base.css. */
+/* details.css - owner: Member 5. Page-specific rules only; cards, tags and buttons come from base.css. */
+.details__hero { padding-top: 135px; background: #23262d; }
+.details__hero img { display: block; margin: 0 auto; width: 100%; max-width: 1200px; height: auto; aspect-ratio: 15 / 7; object-fit: cover; }
+.details { max-width: 1200px; margin: 0 auto; padding: 32px 24px 64px; display: grid; gap: 20px; justify-items: start; }
+.details__facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; width: 100%; }
+.details__facts div { border: 1px solid var(--line); padding: 16px; background: var(--surface); }
+.details__facts dt { color: var(--ink-muted); }
+.details__facts dd { font-weight: 700; }
+.details__bring { list-style: disc; padding-left: 20px; }
+.details__coach { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.details__coach img { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; }
+.details__related { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; width: 100%; }
+.site-footer { width: 1280px; margin: 0 auto; }
