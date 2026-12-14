@@ -1,2 +1,168 @@
-/* manage.css - owner: Member 6 (the Manage page). Empty on purpose.
-   Only what base.css does not cover: the table layout, the side panel. */
+/* manage.css - owner: Member 6 (the Manage page).
+   Only what base.css does not cover: the page band, the table wrapper, the side panel.
+   Buttons, fields, table, dialog, toast and empty state come from base.css. */
+
+/* The shared [hidden] attribute loses to display rules such as .empty-state { display: flex }, so restore it for the elements manage.js hides. */
+.manage [hidden],
+.panel-backdrop[hidden],
+.panel [hidden] {
+  display: none;
+}
+
+/* A. Page header band. The site header is absolutely positioned 135px tall, so the band starts below it (same approach as details.css). */
+.manage__hero {
+  padding-top: 135px;
+  background-color: #23262d;
+  color: #ffffff;
+}
+
+.manage__hero-inner {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: var(--space-6) var(--space-5);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  flex-wrap: wrap;
+}
+
+.manage__title {
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 1.2;
+}
+
+.manage__lead {
+  margin-top: var(--space-2);
+  max-width: 56ch;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* B. Table. Wider than small screens, so it scrolls inside its own wrapper. */
+.manage__body {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: var(--space-6) var(--space-5) var(--space-8);
+}
+
+.manage__table-wrap {
+  overflow-x: auto;
+  border: var(--border-width) solid var(--line);
+}
+
+.manage__table {
+  width: 100%;
+  min-width: 860px;
+  border-collapse: collapse;
+}
+
+.manage__table td:nth-child(2) {
+  font-weight: 600;
+}
+
+.manage__status {
+  padding: var(--space-5) 0;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.manage__status--error {
+  color: var(--danger);
+}
+
+.manage__dialog-text {
+  margin-top: var(--space-3);
+  color: var(--ink-muted);
+}
+
+/* C. Side panel: slides in from the right. */
+.panel-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 40;
+}
+
+.panel {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--surface);
+  color: var(--ink);
+  border-inline-start: var(--border-width) solid var(--line);
+  box-shadow: var(--shadow);
+  z-index: 50;
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 0.25s ease, visibility 0s linear 0.25s;
+}
+
+.panel.is-open {
+  transform: translateX(0);
+  visibility: visible;
+  transition: transform 0.25s ease;
+}
+
+.panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-bottom: var(--border-width) solid var(--line);
+}
+
+.panel__title {
+  font-size: var(--text-h3);
+  line-height: var(--text-h3-lh);
+  font-weight: 600;
+}
+
+.panel__form {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+}
+
+.panel__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.field--check .field__label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 500;
+}
+
+.panel__actions {
+  position: sticky;
+  inset-block-end: calc(-1 * var(--space-5));
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin-top: auto;
+  padding: var(--space-4) 0 var(--space-1);
+  background-color: var(--surface);
+  border-top: var(--border-width) solid var(--line);
+}
+
+body.panel-open {
+  overflow: hidden;
+}
+
+@media (max-width: 600px) {
+  .panel__row {
+    grid-template-columns: 1fr;
+  }
+}

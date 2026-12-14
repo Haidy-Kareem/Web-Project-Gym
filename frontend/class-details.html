@@ -22,6 +22,8 @@
     document.documentElement.setAttribute('data-theme', t === 'dark' || t === 'light' ? t : (d ? 'dark' : 'light'));
   </script>
   <script src="assets/js/theme.js" defer></script>
+  <script src="assets/js/api.js" defer></script>
+  <script src="assets/js/class-details.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -44,54 +46,28 @@
     </div>
   </header>
 
-  <!-- Member 6: read the id here, new URLSearchParams(location.search).get('id'),
-       then fetch GET /api/classes/:id and fill every [data-field] element. -->
+  <!-- Member 6: class-details.js reads ?id=, calls GET /api/classes/:id and fills every [data-field] element.
+       The page starts empty and hidden; there is no static class content left. -->
   <main>
-    <div class="details__hero"><img data-field="image" src="assets/img/classes/class-sunrise-yoga-flow-wide.webp" alt="Sunrise Yoga Flow" width="1200" height="560"></div>
-    <div class="details">
-      <nav class="details__crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="classes.html">Classes</a> / <span data-field="name">Sunrise Yoga Flow</span></nav>
-      <h1 data-field="name">Sunrise Yoga Flow</h1>
-      <p><span class="tag tag--muted" data-field="category">Yoga</span> <span class="tag tag--level" data-field="level">Beginner</span></p>
-      <dl class="details__facts"><div><dt>Coach</dt><dd data-field="coach">Nour Hassan</dd></div><div><dt>Day</dt><dd data-field="day">Saturday</dd></div><div><dt>Time</dt><dd data-field="startTime">07:00</dd></div><div><dt>Duration</dt><dd data-field="durationMinutes">60 minutes</dd></div><div><dt>Room</dt><dd data-field="room">Studio A</dd></div><div><dt>Capacity</dt><dd data-field="capacity">18 people</dd></div><div><dt>Price</dt><dd data-field="price">EGP 250</dd></div></dl>
-      <p data-field="description">A slow flow to open the hips and wake the spine before the day starts.</p>
+    <p class="details__status" data-status role="status">Loading class...</p>
+    <div class="details__hero" hidden><img data-field="image" src="assets/img/classes/class-placeholder.webp" alt="" width="1200" height="560"></div>
+    <div class="details" hidden>
+      <nav class="details__crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="classes.html">Classes</a> / <span data-field="name"></span></nav>
+      <h1 data-field="name"></h1>
+      <p><span class="tag tag--muted" data-field="category"></span> <span class="tag tag--level" data-field="level"></span></p>
+      <dl class="details__facts"><div><dt>Coach</dt><dd data-field="coach"></dd></div><div><dt>Day</dt><dd data-field="day"></dd></div><div><dt>Time</dt><dd data-field="startTime"></dd></div><div><dt>Duration</dt><dd data-field="durationMinutes"></dd></div><div><dt>Room</dt><dd data-field="room"></dd></div><div><dt>Capacity</dt><dd data-field="capacity"></dd></div><div><dt>Price</dt><dd data-field="price"></dd></div></dl>
+      <p data-field="description"></p>
       <h2>What to bring</h2>
       <ul class="details__bring"><li>Comfortable clothes</li><li>A water bottle</li><li>A small towel</li></ul>
       <div class="details__coach">
         <img data-field="coachImage" src="assets/img/coaches/coach-nour-hassan.webp" alt="" width="320" height="320">
-        <div><h2>Your coach</h2><p data-field="coach">Nour Hassan</p></div>
+        <div><h2>Your coach</h2><p data-field="coach"></p></div>
       </div>
-      <!-- Member 6: set href to bookings.html?class=<_id> -->
+      <!-- class-details.js sets this href to bookings.html?class=<_id> -->
       <a class="btn btn--primary" data-book href="bookings.html">Book this class</a>
-      <h2>Related classes</h2>
-      <div class="details__related" data-related>
-        <article class="card class-card">
-          <div class="card__media"><img src="assets/img/classes/class-power-vinyasa.webp" alt="Power Vinyasa" width="480" height="320"></div>
-          <div class="card__body">
-            <div><span class="tag tag--muted">Yoga</span> <span class="tag tag--level">Intermediate</span></div>
-            <h3 class="card__title">Power Vinyasa</h3>
-            <p class="card__meta">Coach: Nour Hassan</p>
-            <div class="card__footer"><span>300 EGP</span><a class="btn btn--primary" href="class-details.html">View class</a></div>
-          </div>
-        </article>
-        <article class="card class-card">
-          <div class="card__media"><img src="assets/img/classes/class-core-pilates.webp" alt="Core Pilates" width="480" height="320"></div>
-          <div class="card__body">
-            <div><span class="tag tag--muted">Pilates</span> <span class="tag tag--level">All levels</span></div>
-            <h3 class="card__title">Core Pilates</h3>
-            <p class="card__meta">Coach: Karim Adel</p>
-            <div class="card__footer"><span>300 EGP</span><a class="btn btn--primary" href="class-details.html">View class</a></div>
-          </div>
-        </article>
-        <article class="card class-card">
-          <div class="card__media"><img src="assets/img/classes/class-reformer-pilates.webp" alt="Reformer Pilates" width="480" height="320"></div>
-          <div class="card__body">
-            <div><span class="tag tag--muted">Pilates</span> <span class="tag tag--level">Beginner</span></div>
-            <h3 class="card__title">Reformer Pilates</h3>
-            <p class="card__meta">Coach: Karim Adel</p>
-            <div class="card__footer"><span>380 EGP</span><a class="btn btn--primary" href="class-details.html">View class</a></div>
-          </div>
-        </article>
-      </div>
+      <h2 data-related-title hidden>Related classes</h2>
+      <!-- class-details.js fills this with up to three cards of the same category -->
+      <div class="details__related" data-related hidden></div>
     </div>
   </main>
 
