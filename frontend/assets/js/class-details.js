@@ -2,7 +2,7 @@
 // Read ?id=, GET one class, fill the page, update the title, fetch three related classes, show the not-found state.
 // Uses getJSON from api.js (loaded before this file). Errors arrive as { message, status, field }.
 (function () {
-  const SITE_NAME = 'Forge Gym';
+  const SITE_NAME = 'Forge Fitness Club'; // same name as the other pages: "Classes | Forge Fitness Club"
   const DAY_NAMES = { Sat: 'Saturday', Sun: 'Sunday', Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday' };
   const PLACEHOLDER = 'assets/img/classes/class-placeholder.webp';
 
@@ -108,12 +108,19 @@
       </article>`;
   }
 
+  // Same category first. The seed data has at most two classes per category, so there is at most one
+  // same-category match; the rest are topped up from other categories so the section always shows three cards.
   async function loadRelated(c) {
     try {
-      const list = await getJSON('/classes?category=' + encodeURIComponent(c.category));
-      const three = list.filter((item) => item._id !== c._id).slice(0, 3);
-      if (three.length === 0) return; // nothing to show: keep the section hidden
-      related.innerHTML = three.map(relatedCard).join('');
+      const sameCategory = await getJSON('/classes?category=' + encodeURIComponent(c.category));
+      let picks = sameCategory.filter((item) => item._id !== c._id).slice(0, 3);
+      if (picks.length < 3) {
+        const all = await getJSON('/classes');
+        const taken = new Set(picks.map((item) => item._id).concat(c._id));
+        picks = picks.concat(all.filter((item) => !taken.has(item._id))).slice(0, 3);
+      }
+      if (picks.length === 0) return; // nothing to show: keep the section hidden
+      related.innerHTML = picks.map(relatedCard).join('');
       relatedTitle.hidden = false;
       related.hidden = false;
     } catch (err) {

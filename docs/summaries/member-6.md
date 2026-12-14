@@ -8,7 +8,7 @@
 - Built the Manage page: header band, classes table, side panel with one form for Add and Edit, delete confirmation dialog, toast area and empty state. The form has the 13 fields of the Class model, and Category, Level and Day are selects with the same options as the model enums.
 - Wrote `manage.js`: loads classes with GET, adds with POST, edits with PUT (the panel is pre-filled), deletes with DELETE, and refreshes the table after each action with one toast per outcome.
 - Field errors from a 400 answer appear next to the field (`{ error, field }`), never in an alert. The Save button is disabled while a request is running, so a double click cannot create two classes.
-- Wrote `class-details.js`: reads `?id=`, checks it, fetches the class, fills every `data-field`, updates the page title, fetches three related classes of the same category, and shows "We could not find that class" with a link back for a 404 or a bad id. The Book this class button goes to `bookings.html?class=<id>`.
+- Wrote `class-details.js`: reads `?id=`, checks it, fetches the class, fills every `data-field`, updates the page title, fetches three related classes (same category first, topped up from other categories because the seed data has at most two classes per category), and shows "We could not find that class" with a link back for a 404 or a bad id. The Book this class button goes to `bookings.html?class=<id>`.
 - Removed the static rows from Manage and the static class content from Class details.
 
 ## 2. Files Worked On
@@ -29,7 +29,7 @@
 - How event delegation handles every Edit and Delete button with one listener on the table body.
 - How the 400 error `{ error, field }` is matched to the error slot `err-<field>`.
 - How the `saving` flag and the disabled button stop a double submit.
-- How `class-details.js` validates the id (24 hex characters), handles 404 and bad ids, and builds the related classes.
+- How `class-details.js` validates the id (24 hex characters), handles 404 and bad ids, and builds the related classes (same category first, then other classes to reach three).
 - Why text from the server goes through `escapeHTML`.
 
 ## 4. Testing
