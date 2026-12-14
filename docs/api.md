@@ -1,10 +1,8 @@
 # API reference
 
-Owner: Member 3 for the class routes, Member 4 for the booking routes. Empty on purpose.
+Owner: Member 3 for the class routes, Member 4 for the booking routes.
 
-Fill this with the seven-route table: method, path, request body or query, success code and body, error codes. Then add
-two curl examples. Member 4 appends the verified status codes after the Postman run. Section 12.9 of the team
-distribution document has the table to start from.
+This document describes the seven API routes, their request parameters, successful responses, and possible error codes.
 
 ## The seven routes
 
@@ -18,24 +16,59 @@ distribution document has the table to start from.
 | 6 | GET /api/bookings | Member 4 | none | 200, array with className | 500 |
 | 7 | POST /api/bookings | Member 4 | fullName, email, phone, classId, preferredDate, spots, notes | 201, the new booking | 400 missing or invalid field, 404 classId not found |
 
-Errors from the class routes are JSON: `{ "error": "message", "field": "fieldName" }`. On a 500, `field` is null.
+Errors from the class routes are JSON:
+
+`{ "error": "message", "field": "fieldName" }`
+
+On a 500, `field` is null.
 
 ## Two curl examples
 
 In Windows PowerShell type `curl.exe` instead of `curl`.
 
-Success:
+### Success
 
-```
+```bash
 curl -i "http://localhost:3000/api/classes?category=Yoga"
 ```
 
-`200 OK` with two classes: Sunrise Yoga Flow, then Power Vinyasa.
+Expected response: `200 OK` with two classes: Sunrise Yoga Flow, then Power Vinyasa.
 
-Failure:
+### Failure
 
-```
+```bash
 curl -i http://localhost:3000/api/classes/123
 ```
 
-`400 Bad Request` with `{"error":"Invalid class id","field":"id"}`
+Expected response:
+
+`400 Bad Request`
+
+```json
+{
+  "error": "Invalid class id",
+  "field": "id"
+}
+```
+
+## Verified Status Codes (Postman)
+
+The following status codes were verified using Postman:
+
+| Request | Actual Status |
+|---|---:|
+| GET /api/bookings | 200 |
+| POST /api/bookings – Success | 201 |
+| POST /api/bookings – Invalid Email | 400 |
+| POST /api/bookings – Invalid Phone | 400 |
+| POST /api/bookings – Class Not Found | 404 |
+| GET /api/classes | 200 |
+| GET /api/classes – Invalid Category | 400 |
+| GET /api/classes/:id – Success | 200 |
+| GET /api/classes/:id – Invalid ID | 400 |
+| POST /api/classes – Success | 201 |
+| POST /api/classes – Invalid Category | 400 |
+| PUT /api/classes/:id – Success | 200 |
+| PUT /api/classes/:id – Invalid Price | 400 |
+| DELETE /api/classes/:id – Success | 200 |
+| DELETE /api/classes/:id – Invalid ID | 400 |
