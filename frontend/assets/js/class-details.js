@@ -95,15 +95,27 @@
   }
 
   // ---- Related classes: three more from the same category ----
+  // Same markup as createClassCard() in classes.js, so the card looks like the one on the Classes page.
   function relatedCard(c) {
     return `
       <article class="card class-card" data-class-card>
-        <div class="card__media"><img src="${escapeHTML(imageUrl(c.image))}" alt="${escapeHTML(c.name)}" width="480" height="320" loading="lazy"></div>
+        <div class="card__media">
+          <img src="${escapeHTML(imageUrl(c.image))}" alt="${escapeHTML(c.name)}" loading="lazy">
+        </div>
         <div class="card__body">
-          <div><span class="tag tag--muted">${escapeHTML(c.category)}</span> <span class="tag tag--level">${escapeHTML(c.level)}</span></div>
-          <h3 class="card__title">${escapeHTML(c.name)}</h3>
+          <div class="class-card__tags">
+            <span class="tag tag--muted">${escapeHTML(c.category)}</span>
+            <span class="tag tag--level">${escapeHTML(c.level)}</span>
+          </div>
+          <h3 class="card__title class-card__title">${escapeHTML(c.name)}</h3>
           <p class="card__meta">Coach: ${escapeHTML(c.coach)}</p>
-          <div class="card__footer"><span>${escapeHTML(c.price)} EGP</span><a class="btn btn--primary" href="class-details.html?id=${encodeURIComponent(c._id)}">View class</a></div>
+          <p class="card__meta">${escapeHTML(c.day)} · ${escapeHTML(c.startTime)}</p>
+          <p class="card__meta">${escapeHTML(c.durationMinutes)} minutes</p>
+          <p class="class-card__description">${escapeHTML(c.description)}</p>
+          <div class="card__footer">
+            <span class="class-card__price">${escapeHTML(c.price)} EGP</span>
+            <a class="btn class-card__link" href="class-details.html?id=${encodeURIComponent(c._id)}">View class</a>
+          </div>
         </div>
       </article>`;
   }

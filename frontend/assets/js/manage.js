@@ -103,6 +103,30 @@
     }
   }
 
+  // ---- Friendly validation messages ----
+  // The server sends Mongoose texts such as "Path `name` is required." Turn them into plain sentences.
+  const LABELS = {
+    name: 'Class name', category: 'Category', level: 'Level', coach: 'Coach', day: 'Day',
+    startTime: 'Start time', durationMinutes: 'Duration', capacity: 'Capacity', price: 'Price',
+    room: 'Room', description: 'Description', image: 'Image path',
+  };
+
+  function friendlyMessage(err) {
+    const msg = String(err.message || '');
+    const field = err.field || (msg.match(/path[ "`]+(\w+)/i) || [])[1];
+    const label = LABELS[field] || 'This field';
+    let m;
+    if (/is required/i.test(msg)) return label + ' is required';
+    if ((m = msg.match(/shorter than the minimum allowed length \((\d+)\)/i))) return label + ' must be at least ' + m[1] + ' characters';
+    if ((m = msg.match(/longer than the maximum allowed length \((\d+)\)/i))) return label + ' must be at most ' + m[1] + ' characters';
+    if ((m = msg.match(/less than minimum allowed value \((\d+)\)/i))) return label + ' must be at least ' + m[1];
+    if ((m = msg.match(/more than maximum allowed value \((\d+)\)/i))) return label + ' must be at most ' + m[1];
+    if (/not a valid enum value/i.test(msg)) return 'Choose a valid ' + label.toLowerCase();
+    if (/must be HH:MM/i.test(msg)) return 'Start time must be 24 hour, like 07:00';
+    if (/cast to number failed/i.test(msg)) return label + ' must be a number';
+    return msg; // already a readable sentence (for example the duplicate name message)
+  }
+
   // ---- Form errors ----
   function clearErrors() {
     formError.hidden = true;
@@ -119,13 +143,13 @@
     const slot = err.field ? form.querySelector('[data-error-for="' + err.field + '"]') : null;
     const control = err.field ? form.elements[err.field] : null;
     if (slot && control) {
-      slot.textContent = err.message;
+      slot.textContent = friendlyMessage(err);
       slot.hidden = false;
       control.setAttribute('aria-invalid', 'true');
       control.setAttribute('aria-describedby', slot.id);
       control.focus();
     } else {
-      formError.textContent = err.message || 'Something went wrong.';
+      formError.textContent = friendlyMessage(err) || 'Something went wrong.';
       formError.hidden = false;
     }
   }

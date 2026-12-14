@@ -76,6 +76,11 @@
   color: var(--ink-muted);
 }
 
+/* The base.css reset (* { margin: 0 }) removes the browser's auto margin that centres a modal <dialog>. */
+.dialog {
+  margin: auto;
+}
+
 /* C. Side panel: slides in from the right. */
 .panel-backdrop {
   position: fixed;
