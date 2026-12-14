@@ -1,6 +1,6 @@
 # Member 6 Summary
 
-**Owner:** Member 6
+**Owner:** Nour EL-Din Ashraf Saleh
 **Responsibility:** The Manage page, and fetch on Class details and Manage.
 
 ## 1. What I Built
