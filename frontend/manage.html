@@ -76,31 +76,9 @@
               <th scope="col"><span class="visually-hidden">Actions</span></th>
             </tr>
           </thead>
-          <!-- HOOK: #classes-tbody. manage.js empties it and adds one <tr data-id="CLASS_ID"> per class.
-               Each row ends with two buttons: [data-action="edit"] and [data-action="delete"].
-               The two rows below are TEMPORARY static samples (data-static) for checking the design; they are deleted at the end. -->
-          <tbody id="classes-tbody">
-            <tr data-static data-id="static-1">
-              <td><img class="table__thumb" src="assets/img/classes/class-sunrise-yoga-flow.webp" alt="" width="64" height="48"></td>
-              <td>Sunrise Yoga Flow</td>
-              <td><span class="tag tag--muted">Yoga</span></td>
-              <td>Nour Hassan</td>
-              <td>Sat</td>
-              <td>07:00</td>
-              <td>250 EGP</td>
-              <td><div class="table__actions"><button type="button" class="btn btn--ghost" data-action="edit">Edit</button><button type="button" class="btn btn--danger" data-action="delete">Delete</button></div></td>
-            </tr>
-            <tr data-static data-id="static-2">
-              <td><img class="table__thumb" src="assets/img/classes/class-hiit-burn.webp" alt="" width="64" height="48"></td>
-              <td>HIIT Burn</td>
-              <td><span class="tag tag--muted">Cardio</span></td>
-              <td>Omar Sherif</td>
-              <td>Mon</td>
-              <td>18:00</td>
-              <td>280 EGP</td>
-              <td><div class="table__actions"><button type="button" class="btn btn--ghost" data-action="edit">Edit</button><button type="button" class="btn btn--danger" data-action="delete">Delete</button></div></td>
-            </tr>
-          </tbody>
+          <!-- HOOK: #classes-tbody. manage.js fills it with one <tr data-id="CLASS_ID"> per class from GET /api/classes.
+               Each row ends with two buttons: [data-action="edit"] and [data-action="delete"]. No static rows are left. -->
+          <tbody id="classes-tbody"></tbody>
         </table>
       </div>
 
