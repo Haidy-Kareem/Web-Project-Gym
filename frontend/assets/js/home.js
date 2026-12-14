@@ -14,8 +14,11 @@
   }
 
   row.setAttribute('aria-busy', 'true');
+  showMessage('Loading classes...');
+  const loading = row.querySelector('.strip__message');
   try {
     const classes = await getJSON('/classes');
+    loading.remove();
     // one class per category, so the row shows variety
     const picked = [...new Map(classes.map((c) => [c.category, c])).values()].slice(0, cards.length);
     if (!picked.length) return showMessage('No classes yet. Check back soon.');
@@ -31,6 +34,7 @@
       card.querySelector('.strip__label').textContent = item.name;
     });
   } catch (error) {
+    loading.remove();
     showMessage(error.message + ' Refresh the page to try again.');
   } finally {
     row.removeAttribute('aria-busy');
