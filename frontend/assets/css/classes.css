@@ -229,3 +229,5 @@
 .site-header__inner::after {
   background: var(--line);
 }
+.class-card .card__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
