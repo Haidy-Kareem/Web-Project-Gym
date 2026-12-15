@@ -1,5 +1,5 @@
 /* details.css - owner: Member 5. Page-specific rules only; cards, tags and buttons come from base.css. */
-.details__hero { padding-top: 135px; background: #23262d; }
+.details__hero { padding-top: 135px; background: var(--ink-footer); } /* same dark grey as the footer in both themes: visible in dark mode too */
 .details__hero img { display: block; margin: 0 auto; width: 100%; max-width: 1200px; height: auto; aspect-ratio: 15 / 7; object-fit: cover; }
 .details { max-width: 1200px; margin: 0 auto; padding: 32px 24px 64px; display: grid; gap: 20px; justify-items: start; }
 .details__facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; width: 100%; }
@@ -10,7 +10,6 @@
 .details__coach { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
 .details__coach img { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; }
 .details__related { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; width: 100%; }
-.site-footer { width: 1280px; margin: 0 auto; }
 .details h1 { font-family: var(--font-display); font-size: 40px; line-height: 1.2; }
 .details h2 { font-size: var(--text-h2); margin-top: 12px; }
 
