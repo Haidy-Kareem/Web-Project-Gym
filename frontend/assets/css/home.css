@@ -363,12 +363,15 @@ body {
    Header height, the nav positions and the hairline geometry are unchanged. */
 body:has(.classes-page) .site-header,
 body:has(.bookings) .site-header,
+body:has(.manage__hero) .site-header,
 body:has(.details__hero[hidden]) .site-header { color: var(--ink); }
 
 body:has(.classes-page) .site-nav__link,
 body:has(.bookings) .site-nav__link,
+body:has(.manage__hero) .site-nav__link,
 body:has(.details__hero[hidden]) .site-nav__link { color: var(--ink); }
 
 body:has(.classes-page) .site-header__inner::after,
 body:has(.bookings) .site-header__inner::after,
+body:has(.manage__hero) .site-header__inner::after,
 body:has(.details__hero[hidden]) .site-header__inner::after { background: var(--line); }

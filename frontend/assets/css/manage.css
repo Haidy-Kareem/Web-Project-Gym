@@ -9,11 +9,13 @@
   display: none;
 }
 
-/* A. Page header band. The site header is absolutely positioned 135px tall, so the band starts below it (same approach as details.css). */
+/* A. Page header band. The site header is absolutely positioned 135px tall, so the band starts below it (same approach as details.css).
+   The band takes --surface-2, so it is #ececec in light and #373a40 in dark and stays visible against the page
+   background in both. --ink and --ink-muted flip with the theme, so the title and the lead stay readable. */
 .manage__hero {
   padding-top: 135px;
-  background-color: #23262d;
-  color: #ffffff;
+  background-color: var(--surface-2);
+  color: var(--ink);
 }
 
 .manage__hero-inner {
@@ -36,7 +38,7 @@
 .manage__lead {
   margin-top: var(--space-2);
   max-width: 56ch;
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--ink-muted);
 }
 
 /* B. Table. Wider than small screens, so it scrolls inside its own wrapper. */
