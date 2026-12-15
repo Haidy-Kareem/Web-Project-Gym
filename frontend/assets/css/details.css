@@ -1,5 +1,12 @@
 /* details.css - owner: Member 5. Page-specific rules only; cards, tags and buttons come from base.css. */
-.details__hero { padding-top: 135px; background: var(--ink-footer); } /* same dark grey as the footer in both themes: visible in dark mode too */
+/* The dark band behind the header is drawn by main::before, so it exists while the page loads and when a class is not found.
+   (The hero used to carry it, and the hero is hidden in those two states.) The grey is the footer's, the same in both themes. */
+main::before { content: ""; display: block; height: 135px; background: var(--ink-footer); }
+.details__hero { background: var(--ink-footer); }
+/* home.css turns the header text dark while the hero is hidden. The band is dark now, so keep it white. The extra :has(main) only raises the specificity above those home.css rules. */
+body:has(.details__hero[hidden]):has(main) .site-header { color: #fff; }
+body:has(.details__hero[hidden]):has(main) .site-nav__link { color: #fff; }
+body:has(.details__hero[hidden]):has(main) .site-header__inner::after { background: rgb(255 255 255 / 14%); }
 .details__hero img { display: block; margin: 0 auto; width: 100%; max-width: 1200px; height: auto; aspect-ratio: 15 / 7; object-fit: cover; }
 .details { max-width: 1200px; margin: 0 auto; padding: 32px 24px 64px; display: grid; gap: 20px; justify-items: start; }
 .details__facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; width: 100%; }
@@ -15,9 +22,9 @@
 
 /* Member 6: states added when the page started reading the API. */
 .details[hidden], .details__hero[hidden], .details__related[hidden], .details [hidden] { display: none; }
-.details__status { padding: 175px 24px 64px; text-align: center; color: var(--ink-muted); }
+.details__status { padding: 40px 24px 64px; text-align: center; color: var(--ink-muted); }
 .details__status[hidden] { display: none; }
-.details__notfound { max-width: 1200px; margin: 0 auto; padding: 175px 24px 64px; }
+.details__notfound { max-width: 1200px; margin: 0 auto; padding: 40px 24px 64px; }
 
 /* Member 6: the Related cards use the Classes page card. Same rules as classes.css, scoped here because classes.css also restyles the site header and cannot be loaded on this page. */
 .details__related .class-card { min-width: 0; }

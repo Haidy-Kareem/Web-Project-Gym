@@ -95,31 +95,7 @@
   }
 
   // ---- Related classes: three more from the same category ----
-  // Same markup as createClassCard() in classes.js, so the card looks like the one on the Classes page.
-  function relatedCard(c) {
-    return `
-      <article class="card class-card" data-class-card>
-        <div class="card__media">
-          <img src="${escapeHTML(imageUrl(c.image))}" alt="${escapeHTML(c.name)}" loading="lazy">
-        </div>
-        <div class="card__body">
-          <div class="class-card__tags">
-            <span class="tag tag--muted">${escapeHTML(c.category)}</span>
-            <span class="tag tag--level">${escapeHTML(c.level)}</span>
-          </div>
-          <h3 class="card__title class-card__title">${escapeHTML(c.name)}</h3>
-          <p class="card__meta">Coach: ${escapeHTML(c.coach)}</p>
-          <p class="card__meta">${escapeHTML(c.day)} · ${escapeHTML(c.startTime)}</p>
-          <p class="card__meta">${escapeHTML(c.durationMinutes)} minutes</p>
-          <p class="class-card__description">${escapeHTML(c.description)}</p>
-          <div class="card__footer">
-            <span class="class-card__price">${escapeHTML(c.price)} EGP</span>
-            <a class="btn class-card__link" href="class-details.html?id=${encodeURIComponent(c._id)}">View class</a>
-          </div>
-        </div>
-      </article>`;
-  }
-
+  // The card comes from buildClassCard() in api.js, the same one the Classes page uses.
   // Same category first. The seed data has at most two classes per category, so there is at most one
   // same-category match; the rest are topped up from other categories so the section always shows three cards.
   async function loadRelated(c) {
@@ -132,7 +108,7 @@
         picks = picks.concat(all.filter((item) => !taken.has(item._id))).slice(0, 3);
       }
       if (picks.length === 0) return; // nothing to show: keep the section hidden
-      related.innerHTML = picks.map(relatedCard).join('');
+      related.innerHTML = picks.map(buildClassCard).join('');
       relatedTitle.hidden = false;
       related.hidden = false;
     } catch (err) {
