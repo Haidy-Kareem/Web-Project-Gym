@@ -1,4 +1,236 @@
 <!DOCTYPE html>
-<!-- bookings.html - owner: Member 7 (the Book a class page). Empty on purpose: build the page here.
-     Head, header and footer are copied from index.html; stylesheet order is assets/css/base.css then the page stylesheet.
-     See docs/pages/bookings for what the page shows. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a class - Forge Fitness Club</title>
+  <meta name="description" content="Book a place in a Forge Fitness Club class: choose a class, a date and the number of spots.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400&family=Manrope:wght@400;500;600;700&family=Old+Standard+TT&family=Playfair+Display:wght@700;800&family=Playfair+Display+SC:wght@400&family=Raleway:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/home.css"> <!-- header and footer styles -->
+  <link rel="stylesheet" href="assets/css/bookings.css">
+
+  <script>
+    var t; try { t = localStorage.getItem('forge-theme'); } catch (e) {}
+    var d = matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', t === 'dark' || t === 'light' ? t : (d ? 'dark' : 'light'));
+  </script>
+  <script src="assets/js/theme.js" defer></script>
+  <!-- Order matters: api.js defines getJSON and postJSON as globals, bookings.js uses them. -->
+  <script src="assets/js/api.js" defer></script>
+  <script src="assets/js/bookings.js" defer></script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="site-header__inner">
+
+      <a class="site-header__logo" href="index.html" aria-label="Forge Fitness Club, home">
+        Forge
+      </a>
+
+      <nav class="site-nav" aria-label="Main">
+        <ul class="site-nav__list">
+          <li>
+            <a class="site-nav__link" href="index.html">Home</a>
+          </li>
+
+          <li>
+            <a class="site-nav__link" href="classes.html">Classes</a>
+          </li>
+
+          <li>
+            <a class="site-nav__link" href="class-details.html">Class details</a>
+          </li>
+
+          <li>
+            <a class="site-nav__link" href="bookings.html" aria-current="page">Book a class</a>
+          </li>
+
+          <li>
+            <a class="site-nav__link" href="manage.html">Manage</a>
+          </li>
+        </ul>
+      </nav>
+
+      <a class="site-header__book" href="bookings.html">Book Now</a>
+
+    </div>
+  </header>
+
+  <main class="booking bookings">
+    <!-- A. Page header band -->
+    <section class="booking__hero">
+      <div class="booking__hero-inner">
+        <h1 class="booking__title">Book a Class</h1>
+        <p class="booking__lead">Pick a class, choose the day you want to come and tell us how many places you need. We save your booking straight away.</p>
+      </div>
+    </section>
+
+    <section class="booking__body">
+      <!-- B. Success panel. HOOK: #success-panel, shown by bookings.js after a 201 -->
+      <div class="booking__success" id="success-panel" role="status" tabindex="-1" hidden>
+        <h2 class="booking__success-title">Booking received</h2>
+        <p id="success-text"></p>
+        <a class="btn btn--ghost" href="classes.html">Back to Classes</a>
+      </div>
+
+      <div class="booking__grid">
+        <!-- C. Booking form. HOOK: #booking-form. Every name equals the Booking model field, so bookings.js reads it with one loop.
+             novalidate on purpose: the server validates and answers { error, field }, shown in the err-NAME slot of that field. -->
+        <form class="booking__form" id="booking-form" novalidate>
+          <!-- HOOK: #form-error shows a message that does not belong to one field (server down, 500...) -->
+          <p class="field__error" id="form-error" role="alert" hidden></p>
+        <div class="field">
+          <label class="field__label" for="f-fullName">Full name <span class="field__required" aria-hidden="true">*</span></label>
+          <input class="field__input" type="text" id="f-fullName" name="fullName" required minlength="2" maxlength="60" autocomplete="name">
+          <p class="field__error" id="err-fullName" data-error-for="fullName" hidden></p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="f-email">Email <span class="field__required" aria-hidden="true">*</span></label>
+          <input class="field__input" type="email" id="f-email" name="email" required autocomplete="email">
+          <p class="field__error" id="err-email" data-error-for="email" hidden></p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="f-phone">Mobile number <span class="field__required" aria-hidden="true">*</span></label>
+          <input class="field__input" type="tel" id="f-phone" name="phone" required inputmode="numeric" maxlength="11" autocomplete="tel" placeholder="01012345678">
+          <p class="field__hint">Egyptian mobile, 11 digits, like 01012345678</p>
+          <p class="field__error" id="err-phone" data-error-for="phone" hidden></p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="f-classId">Class <span class="field__required" aria-hidden="true">*</span></label>
+          <select class="field__select" id="f-classId" name="classId" required><option value="">Loading classes...</option></select>
+          <p class="field__error" id="err-classId" data-error-for="classId" hidden></p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="f-preferredDate">Preferred date <span class="field__required" aria-hidden="true">*</span></label>
+          <input class="field__input" type="date" id="f-preferredDate" name="preferredDate" required>
+          <p class="field__hint">Today or later. Choose a day the class is held.</p>
+          <p class="field__error" id="err-preferredDate" data-error-for="preferredDate" hidden></p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="f-spots">Spots <span class="field__required" aria-hidden="true">*</span></label>
+          <input class="field__input" type="number" id="f-spots" name="spots" required min="1" max="6" step="1" value="1" inputmode="numeric">
+          <p class="field__hint">1 to 6 places</p>
+          <p class="field__error" id="err-spots" data-error-for="spots" hidden></p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="f-notes">Notes</label>
+          <textarea class="field__textarea" id="f-notes" name="notes" rows="4" maxlength="200"></textarea>
+          <p class="field__hint">Optional, up to 200 characters</p>
+          <p class="field__error" id="err-notes" data-error-for="notes" hidden></p>
+        </div>
+          <div class="booking__actions">
+            <!-- HOOK: #form-submit is disabled while a request is in flight (no double booking) -->
+            <button type="submit" class="btn btn--primary" id="form-submit">Book now</button>
+            <a class="btn btn--ghost" href="classes.html">Back to Classes</a>
+          </div>
+        </form>
+
+        <!-- D. Your booking summary. HOOK: #summary, filled by bookings.js as the form is filled -->
+        <aside class="booking__summary" aria-labelledby="summary-title">
+          <h2 class="booking__summary-title" id="summary-title">Your booking</h2>
+          <p class="booking__summary-empty" id="summary-empty">Choose a class to see the details here.</p>
+          <dl class="booking__summary-list" id="summary" hidden>
+            <div><dt>Class</dt><dd id="sum-class"></dd></div>
+            <div><dt>Coach</dt><dd id="sum-coach"></dd></div>
+            <div><dt>Held on</dt><dd id="sum-when"></dd></div>
+            <div><dt>Room</dt><dd id="sum-room"></dd></div>
+            <div><dt>Your date</dt><dd id="sum-date"></dd></div>
+            <div><dt>Spots</dt><dd id="sum-spots"></dd></div>
+            <div class="booking__summary-total"><dt>Total</dt><dd id="sum-total"></dd></div>
+          </dl>
+          <p class="booking__summary-note" id="sum-note" hidden></p>
+        </aside>
+      </div>
+
+      <!-- E. Bookings already made. HOOK: #booking-list is filled from GET /api/bookings; #bookings-status shows loading or an error; #bookings-empty is the empty state -->
+      <h2 class="booking__list-title">Bookings already made</h2>
+      <p class="booking__status" id="bookings-status" role="status" hidden></p>
+      <ul class="booking__list" id="booking-list"></ul>
+      <div class="empty-state" id="bookings-empty" hidden>
+        <h3 class="empty-state__title">No bookings yet</h3>
+        <p class="empty-state__text">Be the first to book a place. Your booking will appear here.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="contact" class="site-footer">
+
+    <a class="site-footer__logo" href="index.html">Forge</a>
+
+    <ul class="site-footer__col site-footer__col--1">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="classes.html">Classes</a></li>
+      <li><a href="index.html#about">About Us</a></li>
+    </ul>
+
+    <ul class="site-footer__col site-footer__col--2">
+      <li><a href="bookings.html">Book a class</a></li>
+      <li><a href="class-details.html">Class details</a></li>
+      <li><a href="manage.html">Manage</a></li>
+    </ul>
+
+    <address class="site-footer__contact">
+
+      <strong>Contact Info</strong>
+
+      <span class="site-footer__phone">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+          <path d="M3 1h3l1.5 4-2 1.3a9 9 0 0 0 4.2 4.2l1.3-2L15 10v3a2 2 0 0 1-2 2A12 12 0 0 1 1 3a2 2 0 0 1 2-2Z"/>
+        </svg>
+        +20 100 000 0000 (placeholder)
+      </span>
+
+      <span class="site-footer__place">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+          <path d="M8 0a5.5 5.5 0 0 0-5.500 5.500C2.500 10 8 16 8 16s5.500-6 5.500-10.500A5.500 5.500 0 0 0 8 0Zm0 7.700a2.200 2.200 0 1 1 0-4.400 2.200 2.200 0 0 1 0 4.400Z"/>
+        </svg>
+        14 El-Horreya Road, Sidi Gaber, Alexandria
+      </span>
+
+    </address>
+
+    <ul class="site-footer__col site-footer__col--4">
+      <li>Sat to Thu 06:00-23:00</li>
+      <li>Fri 08:00-20:00</li>
+      <li>hello@forgefitness.example</li>
+    </ul>
+
+    <p class="site-footer__copy">
+      &copy; 2026 Forge Fitness Club. All Rights Reserved.
+    </p>
+
+    <div class="site-footer__social" aria-hidden="true">
+
+      <span>
+        <svg viewBox="0 0 20 20" width="18" height="18">
+          <path d="M3 4h14v10H9l-4 3v-3H3Z"/>
+        </svg>
+      </span>
+
+      <span>
+        <svg viewBox="0 0 20 20" width="20" height="20">
+          <path d="M3 6h3l2-2h4l2 2h3v10H3Z"/>
+          <circle cx="10" cy="11" r="3"/>
+        </svg>
+      </span>
+
+      <span>
+        <svg viewBox="0 0 20 20" width="20" height="20">
+          <circle cx="10" cy="10" r="7"/>
+          <path d="M3 10h14M10 3c-4 4-4 10 0 14M10 3c4 4 4 10 0 14"/>
+        </svg>
+      </span>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>
