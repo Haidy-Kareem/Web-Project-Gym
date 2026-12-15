@@ -24,7 +24,7 @@ The server serves the front end from `frontend/`, so the site opens at http://lo
 | Model | File | Collection | Holds |
 | --- | --- | --- | --- |
 | Class | backend/models/Class.js | classes | The gym classes the site shows (13 fields) |
-| Booking | backend/models/Booking.js | bookings | The bookings a visitor creates (10 fields) |
+| Booking | backend/models/Booking.js | bookings | The bookings a visitor creates (9 fields) |
 
 ## The seven routes
 

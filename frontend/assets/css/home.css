@@ -254,7 +254,7 @@ body {
 .quote--2 { left: 658px; }
 .quote > *, .quote figcaption > * { position: absolute; }
 .quote__bg { inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .08; z-index: -1; }
-.quote__avatar { left: 18.56px; top: 27.83px; width: 74.22px; height: 74.22px; border-radius: 50%; border: 1.86px solid #1d1d1d; box-shadow: 0 7.42px 7.42px rgb(0 0 0 / 8%); }
+.quote__avatar { left: 18.56px; top: 27.83px; width: 74.22px; height: 74.22px; border-radius: 50%; border: 1.86px solid var(--home-avatar-line, #1d1d1d); box-shadow: 0 7.42px 7.42px rgb(0 0 0 / 8%); }
 .quote--2 .quote__avatar { height: 75px; border: 2px solid #c6c6c6; box-shadow: 0 8px 8px rgb(0 0 0 / 8%); }
 .quote figcaption { inset: 27.83px auto auto 118.76px; }
 .quote__name { top: 0; font: 700 24.83px/27.83px var(--font-body); white-space: nowrap; }
@@ -338,3 +338,37 @@ body {
 /* Member 5: home.js loading and error message. Absolute, so nothing moves. */
 .strip__grid { position: relative; }
 .strip__message { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); padding: 8px 16px; background: #23262d; color: #fff; white-space: nowrap; }
+
+/* Member 2: the testimonial carousel. The arrows and the dots are buttons now, so they are
+   focusable and clickable, and the second arrow sits at the frame's own (1200, 3115). */
+.quotes__arrow { padding: 0; border: 0; background: none; cursor: pointer; }
+.quotes__arrow--next { left: 1200px; top: 74px; }
+.quotes__arrow:focus-visible, .quotes__dot:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.quotes__dots { align-items: center; }
+.quotes__dot { padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer; }
+.quote__avatar--initial {
+  display: grid;
+  place-items: center;
+  background: var(--surface-2);
+  color: var(--ink);
+  font: 400 26px/1 var(--font-display);
+  letter-spacing: 0;
+  box-shadow: 0 7.42px 7.42px rgb(0 0 0 / 8%);
+}
+
+/* Member 2: white header text is right over Home's hero photo and over the dark band that
+   details.css and manage.css put behind the header. Two pages put a light band there (the
+   Classes page and the Book a class page), and the Class details page hides its band while it
+   loads or when a class is not found, so on those the header takes the page ink instead.
+   Header height, the nav positions and the hairline geometry are unchanged. */
+body:has(.classes-page) .site-header,
+body:has(.bookings) .site-header,
+body:has(.details__hero[hidden]) .site-header { color: var(--ink); }
+
+body:has(.classes-page) .site-nav__link,
+body:has(.bookings) .site-nav__link,
+body:has(.details__hero[hidden]) .site-nav__link { color: var(--ink); }
+
+body:has(.classes-page) .site-header__inner::after,
+body:has(.bookings) .site-header__inner::after,
+body:has(.details__hero[hidden]) .site-header__inner::after { background: var(--line); }

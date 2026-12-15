@@ -205,7 +205,15 @@ h4 {
   --ink-copyright: #cfcfcf;
 
   /* --brand-soft, --success, --danger, --focus and --shadow are not in the frame,
-     so they keep the light values until the team chooses dark ones. */
+     so these are project choices, not measurements. They get a dark value here
+     because their light values are unreadable on the dark background: a toast or
+     a field error in #1f7a4d on #393c42 is about 2:1, and white text on the light
+     pink --brand-soft tag is under 1.5:1. */
+  --brand-soft: #4a3a1c;
+  --success: #4ec08a;
+  --danger: #f2776d;
+  --focus: #8ab4ff;
+  --shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 8px 24px rgb(0 0 0 / 45%);
 
   /* Home page variables that home.css already reads. */
   --home-ink: #ffffff;
@@ -224,6 +232,7 @@ h4 {
   --home-panel: rgb(255 255 255 / 10%);
   --home-button: #ffffff;
   --home-button-ink: #000000;
+  --home-avatar-line: #f0f0f0;   /* the dark frame's 1.86 px avatar stroke */
 }
 
 /* Member 3: two Home differences in the dark frame that no variable covers. */
@@ -231,10 +240,11 @@ h4 {
 /* The dark frame has two amenity rows. visibility keeps the section height. */
 [data-theme="dark"] .amenities__row:nth-of-type(3) { visibility: hidden; }
 
-/* Member 3: theme toggle. The Figma frame has no such control, so on Home it stays
-   off screen until it gets keyboard focus. Other pages show it bottom left. */
-.theme-toggle { position: fixed; left: 16px; bottom: 16px; z-index: 30; padding: 8px 16px; background: var(--brand); color: var(--brand-ink); font: 600 15px/25px var(--font-body); white-space: nowrap; }
-body:has(.hero) .theme-toggle:not(:focus-visible) { left: -9999px; }
+/* Member 3: theme toggle. The Figma frame has no such control, so the button is fixed to
+   the bottom left corner on every page. position fixed keeps it out of the flow, so no
+   measured Home element moves and the frame's layout is unchanged. */
+.theme-toggle { position: fixed; left: 16px; bottom: 16px; z-index: 30; padding: 8px 16px; border-radius: var(--radius-pill); box-shadow: var(--shadow); background: var(--brand); color: var(--brand-ink); font: 600 15px/25px var(--font-body); white-space: nowrap; }
+.theme-toggle:hover { background: var(--ink); color: var(--bg); }
 
 /* 4. Container widths ===================================================== */
 

@@ -23,19 +23,24 @@
   }
 
   // Use a button the page already has, otherwise add one at the start of the header.
+  // A button this file creates carries the action as its visible label, so it is
+  // rewritten on every change; a button the page supplies keeps its own markup.
   var button = document.querySelector('[data-theme-toggle]');
+  var created = false;
   if (!button) {
     button = document.createElement('button');
     button.type = 'button';
     button.className = 'theme-toggle';
     button.setAttribute('data-theme-toggle', '');
     button.textContent = 'Dark theme';
+    created = true;
     (document.querySelector('header') || document.body).prepend(button);
   }
 
   function apply(theme) {
     var dark = theme === 'dark';
     root.setAttribute('data-theme', theme);
+    if (created) button.textContent = dark ? 'Light theme' : 'Dark theme';
     button.setAttribute('aria-pressed', String(dark));
     button.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
   }

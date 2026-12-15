@@ -52,7 +52,7 @@
 
       <a class="site-header__book" href="bookings.html">Book Now</a>
 
-      <!-- Member 3: implement the dark theme without adding a visible Home control not in Figma. -->
+      <!-- Member 3: the dark theme and the theme toggle, fixed to the bottom left and outside the measured layout. -->
     </div>
   </header>
 
@@ -83,7 +83,7 @@
               <rect x="59.87654" y="108.57615" width="75.04527" height="35.12757"/>
             </g>
           </svg>
-          <span class="about__stat-value">12</span>
+          <span class="about__stat-value">32</span>
           <span class="about__stat-label">Classes<br>each week</span>
         </div>
         <div class="about__heading">
@@ -91,7 +91,7 @@
           <h2 class="about__title" id="about-title">Strength has a schedule.</h2>
         </div>
         <div class="about__text">
-          <p>Train with a coach who can help you build good form and find a pace that works for you. Pick from twelve weekly classes across eight categories, from sunrise yoga to evening Muay Thai. Choose a class, see who is coaching and when it runs, and book a spot that fits your week. Try your first session free and decide what you want to come back for.</p>
+          <p>Train with a coach who can help you build good form and find a pace that works for you. Pick from thirty-two weekly classes across eight categories, from sunrise yoga to evening Muay Thai. Choose a class, see who is coaching and when it runs, and book a spot that fits your week. Try your first session free and decide what you want to come back for.</p>
         </div>
       </div>
     </section>
@@ -223,17 +223,19 @@
     <section class="quotes" aria-labelledby="quotes-title">
       <p class="quotes__eyebrow">Testimonials</p>
       <h2 class="quotes__title" id="quotes-title">What our members say</h2>
-      <span class="quotes__arrow quotes__arrow--prev" aria-hidden="true"><svg viewBox="0 0 35 35" width="35" height="35"><circle cx="17.5" cy="17.5" r="14.2"/><path d="M24 17.5H11M16 12l-5 5.5 5 5.5"/></svg></span>
-      <span class="quotes__arrow quotes__arrow--next" aria-hidden="true"><svg viewBox="0 0 35 35" width="35" height="35"><circle cx="17.5" cy="17.5" r="14.2"/><path d="M11 17.5h13M19 12l5 5.5-5 5.5"/></svg></span>
+      <button class="quotes__arrow quotes__arrow--prev" type="button" aria-label="Previous review" data-quote-prev><svg viewBox="0 0 35 35" width="35" height="35" aria-hidden="true"><circle cx="17.5" cy="17.5" r="14.2"/><path d="M24 17.5H11M16 12l-5 5.5 5 5.5"/></svg></button>
+      <button class="quotes__arrow quotes__arrow--next" type="button" aria-label="Next review" data-quote-next><svg viewBox="0 0 35 35" width="35" height="35" aria-hidden="true"><circle cx="17.5" cy="17.5" r="14.2"/><path d="M11 17.5h13M19 12l5 5.5-5 5.5"/></svg></button>
+      <!-- Member 2: the review in card 1 rotates with assets/js/quotes.js. The card, its
+           coordinates and card 2 (the free-first-class note) do not move; only the text changes. -->
       <figure class="quote quote--1">
         <img class="quote__bg" src="assets/img/testimonials/card-bg.webp" alt="" width="542" height="229" onerror="this.onerror=null;this.src='assets/img/testimonials/card-bg.jpg'">
-        <img class="quote__avatar" src="assets/img/testimonials/avatar-a.webp" alt="" width="74" height="74">
+        <span class="quote__avatar quote__avatar--initial" data-quote-avatar aria-hidden="true">Y</span>
         <figcaption>
-          <span class="quote__name">Yara</span>
-          <span class="quote__meta"><span>Member</span><strong>since 2024</strong></span>
-          <span class="quote__time">Six-week strength block</span>
+          <span class="quote__name" data-quote-name>Yara</span>
+          <span class="quote__meta"><span data-quote-meta>Member</span><strong data-quote-since>since 2024</strong></span>
+          <span class="quote__time" data-quote-class>Six-week strength block</span>
         </figcaption>
-        <blockquote class="quote__body"><p>&ldquo;I came for the six-week strength block and stayed for the coaching. Nobody lets you lift badly here.&rdquo;</p></blockquote>
+        <blockquote class="quote__body"><p data-quote-body>&ldquo;I came for the six-week strength block and stayed for the coaching. Nobody lets you lift badly here.&rdquo;</p></blockquote>
         <span class="quote__badge" aria-hidden="true">&#9733;</span>
       </figure>
       <figure class="quote quote--2">
@@ -247,14 +249,14 @@
         <blockquote class="quote__body"><p>Your first class is free. Bring trainers and a bottle. We bring the rest.</p></blockquote>
         <span class="quote__badge" aria-hidden="true">&#9733;</span>
       </figure>
-      <div class="quotes__dots" aria-hidden="true"><i></i><i></i><i class="is-active"></i><i></i></div>
+      <div class="quotes__dots" role="group" aria-label="Choose a review"><button type="button" class="quotes__dot" aria-label="Review 1" aria-pressed="true"><i class="is-active"></i></button><button type="button" class="quotes__dot" aria-label="Review 2" aria-pressed="false"><i></i></button><button type="button" class="quotes__dot" aria-label="Review 3" aria-pressed="false"><i></i></button><button type="button" class="quotes__dot" aria-label="Review 4" aria-pressed="false"><i></i></button></div>
     </section>
 
     <!-- Member 2: service offerings, frame y 3508-4446. The side photos bleed off the page on purpose. -->
     <section class="services" aria-labelledby="services-title">
       <p class="services__eyebrow">Our Services</p>
       <h2 class="services__title" id="services-title">Explore Our Range of Training</h2>
-      <p class="services__lead">Twelve classes across eight categories, from sunrise yoga to Thursday night Muay Thai. Pick a time and we will keep your spot.</p>
+      <p class="services__lead">Thirty-two classes across eight categories, from sunrise yoga to Thursday night Muay Thai. Pick a time and we will keep your spot.</p>
       <img class="services__photo services__photo--left" src="assets/img/services/services-left.webp" alt="A stretch on the mat" width="451" height="317" onerror="this.onerror=null;this.src='assets/img/services/services-left.jpg'">
       <img class="services__photo services__photo--centre" src="assets/img/services/services-centre.webp" alt="The main training floor" width="663" height="467" onerror="this.onerror=null;this.src='assets/img/services/services-centre.jpg'">
       <img class="services__photo services__photo--right" src="assets/img/services/services-right.webp" alt="A group class in the studio" width="663" height="467" onerror="this.onerror=null;this.src='assets/img/services/services-right.jpg'">
@@ -305,5 +307,6 @@
 
   <script src="assets/js/api.js"></script>
   <script src="assets/js/home.js"></script>
+  <script src="assets/js/quotes.js"></script>
 </body>
 </html>

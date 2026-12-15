@@ -278,14 +278,14 @@ All photos use fill mode FILL, which is a cover crop. The hero carries a #000000
 | --line | #e2e2e2 | rgb(255 255 255 / 14%) |
 | --brand | #fea500 | #fea500 |
 | --brand-ink | #23262d | #23262d |
-| --brand-soft | #fbe7e1 | not in the frame, keeps light value |
-| --success | #1f7a4d | not in the frame, keeps light value |
-| --danger | #b3261e | not in the frame, keeps light value |
-| --focus | #1d4ed8 | not in the frame, keeps light value |
+| --brand-soft | #fbe7e1 | #4a3a1c |
+| --success | #1f7a4d | #4ec08a |
+| --danger | #b3261e | #f2776d |
+| --focus | #1d4ed8 | #8ab4ff |
 | --ink-footer | #393c42 | #393c42 |
 | --ink-copyright | #cfcfcf | #cfcfcf |
 | --brand-alt | #ffa600 | #ffa600 |
-| --shadow | 0 1px 2px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.06) | not in the frame, keeps light value |
+| --shadow | 0 1px 2px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.06) | 0 1px 2px rgb(0 0 0 / 40%), 0 8px 24px rgb(0 0 0 / 45%) |
 
 | Home variable | Light (home.css) | Dark |
 | --- | --- | --- |
@@ -305,5 +305,6 @@ All photos use fill mode FILL, which is a cover crop. The hero carries a #000000
 | --home-panel | rgb(29 29 29 / 10%) | rgb(255 255 255 / 10%) |
 | --home-button | #1d1d1d | #ffffff |
 | --home-button-ink | #fff | #000000 |
+| --home-avatar-line | #1d1d1d | #f0f0f0 |
 
 `--surface` in dark uses the newsletter panel colour. The frame's footer and header button stay white in both themes, but cards on the team's own pages need a dark fill behind white text.

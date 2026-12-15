@@ -10,7 +10,7 @@ Owner: Member 2.
 - `backend/models/Class.js` and `Booking.js`, `backend/data.js`, `backend/seed.js`, `docs/models.md`.
 
 ## Still open
-- `data.js` now holds the 12 classes of section 12.8. The 12 class photos (`class-*.webp` 480x320 and `class-*-wide.webp` 1200x560, each with a .jpg fallback) and `class-placeholder.webp` are included so every path in `data.js` resolves. Member 3 can replace them with better class-specific shots under the same names.
+- `data.js` holds the 12 classes of section 12.8 plus 20 more, so every one of the eight categories has four classes and the related-classes row on the details page can show three from the same category. The 12 class photos (`class-*.webp` 480x320 and `class-*-wide.webp` 1200x560, each with a .jpg fallback) and `class-placeholder.webp` are included so every path in `data.js` resolves; a class added later reuses its category's photo. Member 3 can replace them with better class-specific shots under the same names.
 - Testimonial card 1 is the section 12.5 quote (Yara). Card 2 shows the 12.5 CTA line as a gym note, not a member review. The team must supply a second approved quote if one is wanted.
 - Amenities, why-choose-us and services text is not in the copy sheet. It now uses only facts from the copy sheet, the 12.8 class table and the footer (rooms, class names, hours, beginner levels). No facilities such as showers, lockers, Wi-Fi or parking are claimed. The team can still supply marketing text.
 - Footer uses the 12.5 address, hours and email; the phone number is the sheet's placeholder.
