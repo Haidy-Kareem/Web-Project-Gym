@@ -5,7 +5,7 @@
 
 ## 1. What I Built
 
-- Built the Class Details page: wide class photo, breadcrumb, category and level tags, facts grid, description, what to bring list, coach block, Book button and three related classes. It shows static content, ready for Member 6 to connect.
+- Built the Class Details page: wide class photo, breadcrumb, category and level tags, facts grid, description, what to bring list, coach block, Book button and three related classes. Member 6 later connected it to the API.
 - Added seven coach portraits (320 x 320) and updated the coach names in the seed data.
 - Created `api.js`, one place for all API requests, with JSON parsing, a timeout and one error shape.
 - Created `home.js`, which fills the Home page card row from `GET /api/classes`.
