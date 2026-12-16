@@ -1,5 +1,4 @@
-// api.js - owner: Member 5. The only file that calls fetch().
-// Every failure is thrown as { message, status, field }.
+
 // status 0 means the server could not be reached or took too long.
 const API_BASE = '/api';
 const API_TIMEOUT = 8000;
