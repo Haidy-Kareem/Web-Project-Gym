@@ -1,3 +1,26 @@
+/* ==========================================================================
+   base.css - the design system every page reuses
+   Owner: Member 1. The [data-theme="dark"] block is Member 3's.
+   Rule: no page-specific rule goes in this file. Page rules live in home.css,
+   classes.css, details.css, manage.css and bookings.css.
+
+   Provenance, read this before changing a value:
+   - The colours, the font families and the type scale below were read from the
+     file's own layers in a local copy of the Figma file. docs/design-tokens.md
+     section 4 lists every layer with its family, weight, size, line height and
+     letter spacing, and section 10 says which of those values are applied here.
+   - Still placeholder, and labelled where it is declared: --ink-muted, --line,
+     --brand-soft, --success, --danger, --focus, and the tag and
+     price sizes. Those come from section 12.6 of the team's own distribution
+     document, not from the frame.
+   - The spacing scale and the hover states are placeholder choices made so the
+     page lays out at all.
+   - A token declared with an empty value is one nobody has chosen yet. An empty
+     token is not zero; it makes the property that reads it fall back to nothing.
+   ========================================================================== */
+
+/* 1. Reset ================================================================ */
+
 *,
 *::before,
 *::after {
