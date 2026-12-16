@@ -4,16 +4,383 @@
     "name": "Gym Website API Tests",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "60869872",
-    "_collection_link": "https://go.postman.co/collection/60869872-84477606-eb8a-4179-ab62-c8b9024a6db9?source=collection_link",
-    "description": "14 requests total: 13 normal requests covering success/failure for all API routes except GET /api/bookings failure, which is a manual 500 test in the separate MongoDB-offline folder. Run the normal folder with MongoDB connected. Run the manual request only after stopping MongoDB."
+    "_collection_link": "https://go.postman.co/collection/60869872-84477606-eb8a-4179-ab62-c8b9024a6db9?source=collection_link"
   },
   "item": [
     {
-      "name": "Run with MongoDB connected",
-      "item": [
+      "name": "GET Bookings - Success",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/bookings",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "bookings"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "GET Bookings - Success",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/bookings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "bookings"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "366"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"16e-PP/hYsHZ+8EqTZeF2ujUJxMHoHk\""
+            },
+            {
+              "key": "Date",
+              "value": "Mon, 14 Dec 2026 17:29:02 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "cookie": [],
+          "body": "[\n  {\n    \"_id\": \"6b202357507d277bca47c0d8\",\n    \"fullName\": \"Mohammed Adel\",\n    \"email\": \"mohammed@example.com\",\n    \"phone\": \"01012345678\",\n    \"classId\": \"6b20138ffc35803a62241da3\",\n    \"className\": \"Sunrise Yoga Flow\",\n    \"preferredDate\": \"2026-12-15T00:00:00.000Z\",\n    \"spots\": 1,\n    \"notes\": \"Test booking\",\n    \"status\": \"pending\",\n    \"createdAt\": \"2026-12-14T17:11:51.359Z\",\n    \"updatedAt\": \"2026-12-14T17:11:51.359Z\",\n    \"__v\": 0\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "POST Bookings - Success",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"fullName\": \"Ahmed Test\",\r\n  \"email\": \"ahmed@example.com\",\r\n  \"phone\": \"01112345678\",\r\n  \"classId\": \"{{classId}}\",\r\n  \"preferredDate\": \"2026-12-16\",\r\n  \"spots\": 2,\r\n  \"notes\": \"Postman test\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/bookings",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "bookings"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "POST Bookings - Success",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"fullName\": \"Ahmed Test\",\r\n  \"email\": \"ahmed@example.com\",\r\n  \"phone\": \"01112345678\",\r\n  \"classId\": \"{{classId}}\",\r\n  \"preferredDate\": \"2026-12-16\",\r\n  \"spots\": 2,\r\n  \"notes\": \"Postman test\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/bookings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "bookings"
+              ]
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "358"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"166-bZ0HOgjaN1GPD/SwE65hfUOc4qI\""
+            },
+            {
+              "key": "Date",
+              "value": "Mon, 14 Dec 2026 17:32:28 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"fullName\": \"Ahmed Test\",\n  \"email\": \"ahmed@example.com\",\n  \"phone\": \"01112345678\",\n  \"classId\": \"6b20138ffc35803a62241da3\",\n  \"className\": \"Sunrise Yoga Flow\",\n  \"preferredDate\": \"2026-12-16T00:00:00.000Z\",\n  \"spots\": 2,\n  \"notes\": \"Postman test\",\n  \"status\": \"pending\",\n  \"_id\": \"6b20282c507d277bca47c0de\",\n  \"createdAt\": \"2026-12-14T17:32:28.018Z\",\n  \"updatedAt\": \"2026-12-14T17:32:28.018Z\",\n  \"__v\": 0\n}"
+        }
+      ]
+    },
+    {
+      "name": "POST Bookings - Invalid Email",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"fullName\": \"Ahmed Test\",\r\n  \"email\": \"wrong-email\",\r\n  \"phone\": \"01012345678\",\r\n  \"classId\": \"{{classId}}\",\r\n  \"preferredDate\": \"2026-12-16\",\r\n  \"spots\": 1\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/bookings",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "bookings"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "POST Bookings - Invalid Email",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"fullName\": \"Ahmed Test\",\r\n  \"email\": \"wrong-email\",\r\n  \"phone\": \"01012345678\",\r\n  \"classId\": \"{{classId}}\",\r\n  \"preferredDate\": \"2026-12-16\",\r\n  \"spots\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/bookings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "bookings"
+              ]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "46"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"2e-Zri6dFkJh+tTEUZ44HQrZobnCos\""
+            },
+            {
+              "key": "Date",
+              "value": "Mon, 14 Dec 2026 17:34:44 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": \"email is not valid\",\n  \"field\": \"email\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "POST Bookings - Invalid Phone",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"fullName\": \"Ahmed Test\",\r\n  \"email\": \"ahmed@example.com\",\r\n  \"phone\": \"123456\",\r\n  \"classId\": \"{{classId}}\",\r\n  \"preferredDate\": \"2026-12-16\",\r\n  \"spots\": 1\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/bookings",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "bookings"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "POST Bookings - Invalid Phone",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"fullName\": \"Ahmed Test\",\r\n  \"email\": \"ahmed@example.com\",\r\n  \"phone\": \"123456\",\r\n  \"classId\": \"{{classId}}\",\r\n  \"preferredDate\": \"2026-12-16\",\r\n  \"spots\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/bookings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "bookings"
+              ]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "72"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"48-QYycYQiWwe8VRHJDQgexy8jFJoE\""
+            },
+            {
+              "key": "Date",
+              "value": "Mon, 14 Dec 2026 17:36:23 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": \"phone must be a valid Egyptian mobile number\",\n  \"field\": \"phone\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "GET Classes - Success",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/classes",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "classes"
+          ]
+        }
+      },
+      "response": [
         {
           "name": "GET Classes - Success",
-          "request": {
+          "originalRequest": {
             "method": "GET",
             "header": [],
             "url": {
@@ -27,385 +394,74 @@
               ]
             }
           },
-          "response": [
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
             {
-              "name": "GET Classes - Success",
-              "originalRequest": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/classes",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "classes"
-                  ]
-                }
-              },
-              "status": "OK",
-              "code": 200,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "X-Powered-By",
-                  "value": "Express"
-                },
-                {
-                  "key": "Access-Control-Allow-Origin",
-                  "value": "*"
-                },
-                {
-                  "key": "Content-Type",
-                  "value": "application/json; charset=utf-8"
-                },
-                {
-                  "key": "Content-Length",
-                  "value": "5825"
-                },
-                {
-                  "key": "ETag",
-                  "value": "W/\"16c1-Z2Gq5a53glX/4+Gb5cvMW5w9xH4\""
-                },
-                {
-                  "key": "Date",
-                  "value": "Mon, 14 Dec 2026 17:37:42 GMT"
-                },
-                {
-                  "key": "Connection",
-                  "value": "keep-alive"
-                },
-                {
-                  "key": "Keep-Alive",
-                  "value": "timeout=5"
-                }
-              ],
-              "cookie": [],
-              "body": "[\n  {\n    \"_id\": \"6b20138ffc35803a62241da3\",\n    \"name\": \"Sunrise Yoga Flow\",\n    \"category\": \"Yoga\",\n    \"level\": \"Beginner\",\n    \"coach\": \"Nour Hassan\",\n    \"day\": \"Sat\",\n    \"startTime\": \"07:00\",\n    \"durationMinutes\": 60,\n    \"price\": 250,\n    \"capacity\": 18,\n    \"room\": \"Studio A\",\n    \"description\": \"A slow flow to open the hips and wake the spine before the day starts.\",\n    \"image\": \"/assets/img/classes/class-sunrise-yoga-flow.webp\",\n    \"isActive\": true,\n    \"__v\": 0,\n    \"createdAt\": \"2026-12-14T16:04:31.466Z\",\n    \"updatedAt\": \"2026-12-14T16:04:31.466Z\"\n  },\n  {\n    \"_id\": \"6b20138ffc35803a62241dad\",\n    \"name\": \"CrossFit WOD\",\n    \"category\": \"CrossFit\",\n    \"level\": \"Advanced\",\n    \"coach\": \"Youssef Tarek\",\n    \"day\": \"Sat\",\n    \"startTime\": \"09:00\",\n    \"durationMinutes\": 60,\n    \"price\": 400,\n    \"capacity\": 16,\n    \"room\": \"The box\",\n    \"description\": \"The workout of the day, scaled to three levels, coached on the clock.\",\n    \"image\": \"/assets/img/classes/class-crossfit-wod.webp\",\n    \"isActive\": true,\n    \"__v\": 0,\n    \"createdAt\": \"2026-12-14T16:04:31.467Z\",\n    \"updatedAt\": \"2026-12-14T16:04:31.467Z\"\n  },\n  {\n    \"_id\": \"6b20138ffc35803a62241da5\",\n    \"name\": \"Barbell Strength 101\",\n    \"category\": \"Strength\",\n    \"level\": \"Beginner\",\n    \"coach\": \"Karim Adel\",\n    \"day\": \"Sat\",\n    \"startTime\": \"17:00\",\n    \"durationMinutes\": 90,\n    \"price\": 350,\n    \"capacity\": 12,\n    \"room\": \"Weight room\",\n    \"description\": \"The squat, the hinge, the press and the pull, taught properly with an empty bar and a coach watching every rep.\",\n    \"image\": \"/assets/img/classes/class-barbell-strength.webp\",\n    \"isActive\": true,\n    \"__v\": 0,\n    \"createdAt\": \"2026-12-14T16:04:31.466Z\",\n    \"updatedAt\": \"2026-12-14T16:04:31.466Z\"\n  },\n  {\n    \"_id\": \"6b20138ffc35803a62241da7\",\n    \"name\": \"HIIT Burn\",\n    \"category\": \"Cardio\",\n    \"level\": \"All levels\",\n    \"coach\": \"Salma Fathy\",\n    \"day\": \"Sun\",\n    \"startTime\": \"08:00\",\n    \"durationMinutes\": 45,\n    \"price\": 280,\n    \"capacity\": 20,\n    \"room\": \"Studio B\",\n    \"description\": \"Forty-five minutes of intervals on the rower, the sled and the bike, scaled for whoever walks in.\",\n    \"image\": \"/assets/img/classes/class-hiit-burn.webp\",\n    \"isActive\": true,\n    \"__v\": 0,\n    \"createdAt\": \"2026-12-14T16:04:31.466Z\",\n    \"updatedAt\": \"2026-12-14T16:04:31.466Z\"\n  },\n  {\n    \"_id\": \"6b20138ffc35803a62241da6\",\n    \"name\": \"Upper Body Hypertrophy\",\n    \"category\": \"Strength\",\n    \"level\": \"Intermediate\",\n    \"coach\": \"Karim Adel\",\n    \"day\": \"Mon\",\n    \"startTime\": \"19:00\",\n    \"durationMinutes\": 60,\n    \"price\": 320,\n    \"capacity\": 12,\n    \"room\": \"Weight room\",\n    \"description\": \"A four-block hypertrophy session for the upper body with paired sets and a strict rest clock.\",\n    \"image\": \"/assets/img/classes/class-upper-body-hypertrophy.webp\",\n    \"isActive\": true,\n    \"__v\": 0,\n    \"createdAt\": \"2026-12-14T16:04:31.466Z\",\n    \"updatedAt\": \"2026-12-14T16:04:31.466Z\"\n  },\n  {\n    \"_id\": \"6b20138ffc35803a62241da9\",\n    \"name\": \"Boxing Fundamentals\",\n    \"category\": \"Boxing\",\n    \"level\": \"Beginner\",\n    \"coach\": \"Omar Sherif\",\n    \"day\": \"Mon\",\n    \"startTime\": \"20:00\",\n    \"durationMinutes\": 60,\n    \"price\": 400,\n    \"capacity\": 14,\n    \"room\": \"Ring\",\n    \"description\": \"Stance, guard, jab and cross, then pads, in a class small enough to correct every hand.\",\n    \"image\": \"/assets/img/classes/class-boxing-fundamentals.webp\",\n    \"isActive\": true,\n    \"__v\": 0,\n    \"createdAt\": \"2026-12-14T16:04:31.467Z\",\n    \"updatedAt\": \"2026-12-14T16:04:31.467Z\"\n  },\n  {\n    \"_id\": \"6b20138ffc35803a62241dab\",\n    \"name\": \"Reformer Pilates\",\n    \"category\": \"Pilates\",\n    \"level\": \"Beginner\",\n    \"coach\": \"Dina Magdy\",\n    \"day\": \"Tue\",\n    \"startTime\": \"10:00\",\n    \"durationMinutes\": 50,\n    \"price\": 380,\n    \"capacity\": 10,\n    \"room\": \"Pilates studio\",\n    \"description\": \"Slow, controlled reformer work for posture and a back that sits at a desk all day.\",\n    \"image\": \"/assets/img/classes/class-reformer-pilates.webp\",\n    \"isActive\": true,\n    \"__v\": 0,\n    \"createdAt\": \"2026-12-14T16:04:31.467Z\",\n    \"updatedAt\": \"2026-12-14T16:04:31.467Z\"\n  },\n  {\n    \"_id\": \"6b20138ffc35803a62241da4\",\n    \"name\": \"Power Vinyasa\",\n    \"category\": \"Yoga\",\n    \"level\": \"Intermediate\",\n    \"coach\": \"Nour Hassan\",\n    \"day\": \"Tue\",\n    \"startTime\": \"18:30\",\n    \"durationMinutes\": 75,\n    \"price\": 300,\n    \"capacity\": 16,\n    \"room\": \"Studio A\",\n    \"description\": \"A continuous strong flow with arm balances, for people who already know the sun salutation.\",\n    \"image\": \"/assets/img/classes/class-power-vinyasa.webp\",\n    \"isActive\": true,\n    \"__v\": 0,\n    \"createdAt\": \"2026-12-14T16:04:31.466Z\",\n    \"updatedAt\": \"2026-12-14T16:04:31.466Z\"\n  },\n  {\n    \"_id\": \"6b20138ffc35803a62241da8\",\n    \"name\": \"Spin and Sweat\",\n    \"category\": \"Cycling\",\n    \"level\": \"All levels\",\n    \"coach\": \"Salma Fathy\",\n    \"day\": \"Wed\",\n    \"startTime\": \"18:00\",\n    \"durationMinutes\": 45,\n    \"price\": 300,\n    \"capacity\": 24,\n    \"room\": \"Cycle studio\",\n    \"description\": \"A rhythm ride with climbs, sprints and a playlist that carries the last ten minutes.\",\n    \"image\": \"/assets/img/classes/class-spin-and-sweat.webp\",\n    \"isActive\": true,\n    \"__v\": 0,\n    \"createdAt\": \"2026-12-14T16:04:31.467Z\",\n    \"updatedAt\": \"2026-12-14T16:04:31.467Z\"\n  },\n  {\n    \"_id\": \"6b20138ffc35803a62241dae\",\n    \"name\": \"Dance Cardio\",\n    \"category\": \"Dance\",\n    \"level\": \"All levels\",\n    \"coach\": \"Mariam Fouad\",\n    \"day\": \"Thu\",\n    \"startTime\": \"18:00\",\n    \"durationMinutes\": 55,\n    \"price\": 260,\n    \"capacity\": 22,\n    \"room\": \"Studio B\",\n    \"description\": \"A dance-based cardio class with simple choreography and no mirrors to hide behind.\",\n    \"image\": \"/assets/img/classes/class-dance-cardio.webp\",\n    \"isActive\": true,\n    \"__v\": 0,\n    \"createdAt\": \"2026-12-14T16:04:31.467Z\",\n    \"updatedAt\": \"2026-12-14T16:04:31.467Z\"\n  },\n  {\n    \"_id\": \"6b20138ffc35803a62241daa\",\n    \"name\": \"Muay Thai Conditioning\",\n    \"category\": \"Boxing\",\n    \"level\": \"Intermediate\",\n    \"coach\": \"Omar Sherif\",\n    \"day\": \"Thu\",\n    \"startTime\": \"19:30\",\n    \"durationMinutes\": 75,\n    \"price\": 450,\n    \"capacity\": 12,\n    \"room\": \"Ring\",\n    \"description\": \"Conditioning for people who already box: clinch work, kicks, and a finisher that will find your lungs.\",\n    \"image\": \"/assets/img/classes/class-muay-thai-conditioning.webp\",\n    \"isActive\": true,\n    \"__v\": 0,\n    \"createdAt\": \"2026-12-14T16:04:31.467Z\",\n    \"updatedAt\": \"2026-12-14T16:04:31.467Z\"\n  },\n  {\n    \"_id\": \"6b20138ffc35803a62241dac\",\n    \"name\": \"Core Pilates\",\n    \"category\": \"Pilates\",\n    \"level\": \"All levels\",\n    \"coach\": \"Dina Magdy\",\n    \"day\": \"Fri\",\n    \"startTime\": \"09:00\",\n    \"durationMinutes\": 45,\n    \"price\": 300,\n    \"capacity\": 14,\n    \"room\": \"Pilates studio\",\n    \"description\": \"Mat Pilates for the deep core, with breathing drills and a short mobility close.\",\n    \"image\": \"/assets/img/classes/class-core-pilates.webp\",\n    \"isActive\": true,\n    \"__v\": 0,\n    \"createdAt\": \"2026-12-14T16:04:31.467Z\",\n    \"updatedAt\": \"2026-12-14T16:04:31.467Z\"\n  }\n]"
-            }
-          ],
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
-                  "const data = pm.response.json();",
-                  "pm.test('Response is an array with at least one class', function () { pm.expect(data).to.be.an('array').that.is.not.empty; });",
-                  "if (Array.isArray(data) && data.length && data[0]._id) { pm.environment.set('classId', data[0]._id); }"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "GET Bookings - Success",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/api/bookings",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "bookings"
-              ]
-            }
-          },
-          "response": [
-            {
-              "name": "GET Bookings - Success",
-              "originalRequest": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/bookings",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "bookings"
-                  ]
-                }
-              },
-              "status": "OK",
-              "code": 200,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "X-Powered-By",
-                  "value": "Express"
-                },
-                {
-                  "key": "Access-Control-Allow-Origin",
-                  "value": "*"
-                },
-                {
-                  "key": "Content-Type",
-                  "value": "application/json; charset=utf-8"
-                },
-                {
-                  "key": "Content-Length",
-                  "value": "366"
-                },
-                {
-                  "key": "ETag",
-                  "value": "W/\"16e-PP/hYsHZ+8EqTZeF2ujUJxMHoHk\""
-                },
-                {
-                  "key": "Date",
-                  "value": "Mon, 14 Dec 2026 17:29:02 GMT"
-                },
-                {
-                  "key": "Connection",
-                  "value": "keep-alive"
-                },
-                {
-                  "key": "Keep-Alive",
-                  "value": "timeout=5"
-                }
-              ],
-              "cookie": [],
-              "body": "[\n  {\n    \"_id\": \"6b202357507d277bca47c0d8\",\n    \"fullName\": \"Mohammed Adel\",\n    \"email\": \"mohammed@example.com\",\n    \"phone\": \"01012345678\",\n    \"classId\": \"6b20138ffc35803a62241da3\",\n    \"className\": \"Sunrise Yoga Flow\",\n    \"preferredDate\": \"2026-12-15T00:00:00.000Z\",\n    \"spots\": 1,\n    \"notes\": \"Test booking\",\n    \"status\": \"pending\",\n    \"createdAt\": \"2026-12-14T17:11:51.359Z\",\n    \"updatedAt\": \"2026-12-14T17:11:51.359Z\",\n    \"__v\": 0\n  }\n]"
-            }
-          ],
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
-                  "const data = pm.response.json();",
-                  "pm.test('Response is an array', function () { pm.expect(data).to.be.an('array'); });",
-                  "if (Array.isArray(data) && data.length) {",
-                  "  pm.test('Bookings include the copied className', function () { pm.expect(data[0]).to.have.property('className'); });",
-                  "}"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "POST Bookings - Success",
-          "request": {
-            "method": "POST",
-            "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"fullName\": \"Ahmed Test\",\n  \"email\": \"ahmed@example.com\",\n  \"phone\": \"01112345678\",\n  \"classId\": \"{{classId}}\",\n  \"preferredDate\": \"{{futureDate}}\",\n  \"spots\": 2,\n  \"notes\": \"Postman test\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
+              "key": "X-Powered-By",
+              "value": "Express"
             },
-            "url": {
-              "raw": "{{baseUrl}}/api/bookings",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "bookings"
-              ]
-            }
-          },
-          "response": [
             {
-              "name": "POST Bookings - Success",
-              "originalRequest": {
-                "method": "POST",
-                "header": [],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\r\n  \"fullName\": \"Ahmed Test\",\r\n  \"email\": \"ahmed@example.com\",\r\n  \"phone\": \"01112345678\",\r\n  \"classId\": \"{{classId}}\",\r\n  \"preferredDate\": \"2026-12-16\",\r\n  \"spots\": 2,\r\n  \"notes\": \"Postman test\"\r\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                },
-                "url": {
-                  "raw": "{{baseUrl}}/api/bookings",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "bookings"
-                  ]
-                }
-              },
-              "status": "Created",
-              "code": 201,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "X-Powered-By",
-                  "value": "Express"
-                },
-                {
-                  "key": "Access-Control-Allow-Origin",
-                  "value": "*"
-                },
-                {
-                  "key": "Content-Type",
-                  "value": "application/json; charset=utf-8"
-                },
-                {
-                  "key": "Content-Length",
-                  "value": "358"
-                },
-                {
-                  "key": "ETag",
-                  "value": "W/\"166-bZ0HOgjaN1GPD/SwE65hfUOc4qI\""
-                },
-                {
-                  "key": "Date",
-                  "value": "Mon, 14 Dec 2026 17:32:28 GMT"
-                },
-                {
-                  "key": "Connection",
-                  "value": "keep-alive"
-                },
-                {
-                  "key": "Keep-Alive",
-                  "value": "timeout=5"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"fullName\": \"Ahmed Test\",\n  \"email\": \"ahmed@example.com\",\n  \"phone\": \"01112345678\",\n  \"classId\": \"6b20138ffc35803a62241da3\",\n  \"className\": \"Sunrise Yoga Flow\",\n  \"preferredDate\": \"2026-12-16T00:00:00.000Z\",\n  \"spots\": 2,\n  \"notes\": \"Postman test\",\n  \"status\": \"pending\",\n  \"_id\": \"6b20282c507d277bca47c0de\",\n  \"createdAt\": \"2026-12-14T17:32:28.018Z\",\n  \"updatedAt\": \"2026-12-14T17:32:28.018Z\",\n  \"__v\": 0\n}"
-            }
-          ],
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status is 201', function () { pm.response.to.have.status(201); });",
-                  "const data = pm.response.json();",
-                  "pm.test('Created booking contains its class name', function () { pm.expect(data).to.have.property('className').that.is.a('string').and.not.empty; });"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "POST Bookings - Class Not Found",
-          "request": {
-            "method": "POST",
-            "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"fullName\": \"Ahmed Test\",\n  \"email\": \"ahmed@example.com\",\n  \"phone\": \"01012345678\",\n  \"classId\": \"000000000000000000000000\",\n  \"preferredDate\": \"{{futureDate}}\",\n  \"spots\": 1\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
             },
-            "url": {
-              "raw": "{{baseUrl}}/api/bookings",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "bookings"
-              ]
-            }
-          },
-          "response": [
             {
-              "name": "POST Bookings - Invalid Email",
-              "originalRequest": {
-                "method": "POST",
-                "header": [],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\r\n  \"fullName\": \"Ahmed Test\",\r\n  \"email\": \"wrong-email\",\r\n  \"phone\": \"01012345678\",\r\n  \"classId\": \"{{classId}}\",\r\n  \"preferredDate\": \"2026-12-16\",\r\n  \"spots\": 1\r\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                },
-                "url": {
-                  "raw": "{{baseUrl}}/api/bookings",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "bookings"
-                  ]
-                }
-              },
-              "status": "Bad Request",
-              "code": 400,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "X-Powered-By",
-                  "value": "Express"
-                },
-                {
-                  "key": "Access-Control-Allow-Origin",
-                  "value": "*"
-                },
-                {
-                  "key": "Content-Type",
-                  "value": "application/json; charset=utf-8"
-                },
-                {
-                  "key": "Content-Length",
-                  "value": "46"
-                },
-                {
-                  "key": "ETag",
-                  "value": "W/\"2e-Zri6dFkJh+tTEUZ44HQrZobnCos\""
-                },
-                {
-                  "key": "Date",
-                  "value": "Mon, 14 Dec 2026 17:34:44 GMT"
-                },
-                {
-                  "key": "Connection",
-                  "value": "keep-alive"
-                },
-                {
-                  "key": "Keep-Alive",
-                  "value": "timeout=5"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"error\": \"email is not valid\",\n  \"field\": \"email\"\n}"
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "5825"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"16c1-Z2Gq5a53glX/4+Gb5cvMW5w9xH4\""
+            },
+            {
+              "key": "Date",
+              "value": "Mon, 14 Dec 2026 17:37:42 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
             }
           ],
-          "event": [
+          "cookie": [],
+          "body": "[\n  {\n    \"_id\": \"6b20138ffc35803a62241da3\",\n    \"name\": \"Sunrise Yoga Flow\",\n    \"category\": \"Yoga\",\n    \"level\": \"Beginner\",\n    \"coach\": \"Nour Hassan\",\n    \"day\": \"Sat\",\n    \"startTime\": \"07:00\",\n    \"durationMinutes\": 60,\n    \"price\": 250,\n    \"capacity\": 18,\n    \"room\": \"Studio A\",\n    \"description\": \"A slow flow to open the hips and wake the spine before the day starts.\",\n    \"image\": \"/assets/img/classes/class-sunrise-yoga-flow.webp\",\n    \"isActive\": true,\n    \"__v\": 0,\n    \"createdAt\": \"2026-12-14T16:04:31.466Z\",\n    \"updatedAt\": \"2026-12-14T16:04:31.466Z\"\n  },\n  {\n    \"_id\": \"6b20138ffc35803a62241dad\",\n    \"name\": \"CrossFit WOD\",\n    \"category\": \"CrossFit\",\n    \"level\": \"Advanced\",\n    \"coach\": \"Youssef Tarek\",\n    \"day\": \"Sat\",\n    \"startTime\": \"09:00\",\n    \"durationMinutes\": 60,\n    \"price\": 400,\n    \"capacity\": 16,\n    \"room\": \"The box\",\n    \"description\": \"The workout of the day, scaled to three levels, coached on the clock.\",\n    \"image\": \"/assets/img/classes/class-crossfit-wod.webp\",\n    \"isActive\": true,\n    \"__v\": 0,\n    \"createdAt\": \"2026-12-14T16:04:31.467Z\",\n    \"updatedAt\": \"2026-12-14T16:04:31.467Z\"\n  },\n  {\n    \"_id\": \"6b20138ffc35803a62241da5\",\n    \"name\": \"Barbell Strength 101\",\n    \"category\": \"Strength\",\n    \"level\": \"Beginner\",\n    \"coach\": \"Karim Adel\",\n    \"day\": \"Sat\",\n    \"startTime\": \"17:00\",\n    \"durationMinutes\": 90,\n    \"price\": 350,\n    \"capacity\": 12,\n    \"room\": \"Weight room\",\n    \"description\": \"The squat, the hinge, the press and the pull, taught properly with an empty bar and a coach watching every rep.\",\n    \"image\": \"/assets/img/classes/class-barbell-strength.webp\",\n    \"isActive\": true,\n    \"__v\": 0,\n    \"createdAt\": \"2026-12-14T16:04:31.466Z\",\n    \"updatedAt\": \"2026-12-14T16:04:31.466Z\"\n  },\n  {\n    \"_id\": \"6b20138ffc35803a62241da7\",\n    \"name\": \"HIIT Burn\",\n    \"category\": \"Cardio\",\n    \"level\": \"All levels\",\n    \"coach\": \"Salma Fathy\",\n    \"day\": \"Sun\",\n    \"startTime\": \"08:00\",\n    \"durationMinutes\": 45,\n    \"price\": 280,\n    \"capacity\": 20,\n    \"room\": \"Studio B\",\n    \"description\": \"Forty-five minutes of intervals on the rower, the sled and the bike, scaled for whoever walks in.\",\n    \"image\": \"/assets/img/classes/class-hiit-burn.webp\",\n    \"isActive\": true,\n    \"__v\": 0,\n    \"createdAt\": \"2026-12-14T16:04:31.466Z\",\n    \"updatedAt\": \"2026-12-14T16:04:31.466Z\"\n  },\n  {\n    \"_id\": \"6b20138ffc35803a62241da6\",\n    \"name\": \"Upper Body Hypertrophy\",\n    \"category\": \"Strength\",\n    \"level\": \"Intermediate\",\n    \"coach\": \"Karim Adel\",\n    \"day\": \"Mon\",\n    \"startTime\": \"19:00\",\n    \"durationMinutes\": 60,\n    \"price\": 320,\n    \"capacity\": 12,\n    \"room\": \"Weight room\",\n    \"description\": \"A four-block hypertrophy session for the upper body with paired sets and a strict rest clock.\",\n    \"image\": \"/assets/img/classes/class-upper-body-hypertrophy.webp\",\n    \"isActive\": true,\n    \"__v\": 0,\n    \"createdAt\": \"2026-12-14T16:04:31.466Z\",\n    \"updatedAt\": \"2026-12-14T16:04:31.466Z\"\n  },\n  {\n    \"_id\": \"6b20138ffc35803a62241da9\",\n    \"name\": \"Boxing Fundamentals\",\n    \"category\": \"Boxing\",\n    \"level\": \"Beginner\",\n    \"coach\": \"Omar Sherif\",\n    \"day\": \"Mon\",\n    \"startTime\": \"20:00\",\n    \"durationMinutes\": 60,\n    \"price\": 400,\n    \"capacity\": 14,\n    \"room\": \"Ring\",\n    \"description\": \"Stance, guard, jab and cross, then pads, in a class small enough to correct every hand.\",\n    \"image\": \"/assets/img/classes/class-boxing-fundamentals.webp\",\n    \"isActive\": true,\n    \"__v\": 0,\n    \"createdAt\": \"2026-12-14T16:04:31.467Z\",\n    \"updatedAt\": \"2026-12-14T16:04:31.467Z\"\n  },\n  {\n    \"_id\": \"6b20138ffc35803a62241dab\",\n    \"name\": \"Reformer Pilates\",\n    \"category\": \"Pilates\",\n    \"level\": \"Beginner\",\n    \"coach\": \"Dina Magdy\",\n    \"day\": \"Tue\",\n    \"startTime\": \"10:00\",\n    \"durationMinutes\": 50,\n    \"price\": 380,\n    \"capacity\": 10,\n    \"room\": \"Pilates studio\",\n    \"description\": \"Slow, controlled reformer work for posture and a back that sits at a desk all day.\",\n    \"image\": \"/assets/img/classes/class-reformer-pilates.webp\",\n    \"isActive\": true,\n    \"__v\": 0,\n    \"createdAt\": \"2026-12-14T16:04:31.467Z\",\n    \"updatedAt\": \"2026-12-14T16:04:31.467Z\"\n  },\n  {\n    \"_id\": \"6b20138ffc35803a62241da4\",\n    \"name\": \"Power Vinyasa\",\n    \"category\": \"Yoga\",\n    \"level\": \"Intermediate\",\n    \"coach\": \"Nour Hassan\",\n    \"day\": \"Tue\",\n    \"startTime\": \"18:30\",\n    \"durationMinutes\": 75,\n    \"price\": 300,\n    \"capacity\": 16,\n    \"room\": \"Studio A\",\n    \"description\": \"A continuous strong flow with arm balances, for people who already know the sun salutation.\",\n    \"image\": \"/assets/img/classes/class-power-vinyasa.webp\",\n    \"isActive\": true,\n    \"__v\": 0,\n    \"createdAt\": \"2026-12-14T16:04:31.466Z\",\n    \"updatedAt\": \"2026-12-14T16:04:31.466Z\"\n  },\n  {\n    \"_id\": \"6b20138ffc35803a62241da8\",\n    \"name\": \"Spin and Sweat\",\n    \"category\": \"Cycling\",\n    \"level\": \"All levels\",\n    \"coach\": \"Salma Fathy\",\n    \"day\": \"Wed\",\n    \"startTime\": \"18:00\",\n    \"durationMinutes\": 45,\n    \"price\": 300,\n    \"capacity\": 24,\n    \"room\": \"Cycle studio\",\n    \"description\": \"A rhythm ride with climbs, sprints and a playlist that carries the last ten minutes.\",\n    \"image\": \"/assets/img/classes/class-spin-and-sweat.webp\",\n    \"isActive\": true,\n    \"__v\": 0,\n    \"createdAt\": \"2026-12-14T16:04:31.467Z\",\n    \"updatedAt\": \"2026-12-14T16:04:31.467Z\"\n  },\n  {\n    \"_id\": \"6b20138ffc35803a62241dae\",\n    \"name\": \"Dance Cardio\",\n    \"category\": \"Dance\",\n    \"level\": \"All levels\",\n    \"coach\": \"Mariam Fouad\",\n    \"day\": \"Thu\",\n    \"startTime\": \"18:00\",\n    \"durationMinutes\": 55,\n    \"price\": 260,\n    \"capacity\": 22,\n    \"room\": \"Studio B\",\n    \"description\": \"A dance-based cardio class with simple choreography and no mirrors to hide behind.\",\n    \"image\": \"/assets/img/classes/class-dance-cardio.webp\",\n    \"isActive\": true,\n    \"__v\": 0,\n    \"createdAt\": \"2026-12-14T16:04:31.467Z\",\n    \"updatedAt\": \"2026-12-14T16:04:31.467Z\"\n  },\n  {\n    \"_id\": \"6b20138ffc35803a62241daa\",\n    \"name\": \"Muay Thai Conditioning\",\n    \"category\": \"Boxing\",\n    \"level\": \"Intermediate\",\n    \"coach\": \"Omar Sherif\",\n    \"day\": \"Thu\",\n    \"startTime\": \"19:30\",\n    \"durationMinutes\": 75,\n    \"price\": 450,\n    \"capacity\": 12,\n    \"room\": \"Ring\",\n    \"description\": \"Conditioning for people who already box: clinch work, kicks, and a finisher that will find your lungs.\",\n    \"image\": \"/assets/img/classes/class-muay-thai-conditioning.webp\",\n    \"isActive\": true,\n    \"__v\": 0,\n    \"createdAt\": \"2026-12-14T16:04:31.467Z\",\n    \"updatedAt\": \"2026-12-14T16:04:31.467Z\"\n  },\n  {\n    \"_id\": \"6b20138ffc35803a62241dac\",\n    \"name\": \"Core Pilates\",\n    \"category\": \"Pilates\",\n    \"level\": \"All levels\",\n    \"coach\": \"Dina Magdy\",\n    \"day\": \"Fri\",\n    \"startTime\": \"09:00\",\n    \"durationMinutes\": 45,\n    \"price\": 300,\n    \"capacity\": 14,\n    \"room\": \"Pilates studio\",\n    \"description\": \"Mat Pilates for the deep core, with breathing drills and a short mobility close.\",\n    \"image\": \"/assets/img/classes/class-core-pilates.webp\",\n    \"isActive\": true,\n    \"__v\": 0,\n    \"createdAt\": \"2026-12-14T16:04:31.467Z\",\n    \"updatedAt\": \"2026-12-14T16:04:31.467Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "GET Classes - Invalid Category",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/classes?category=InvalidCategory",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "classes"
+          ],
+          "query": [
             {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status is 404', function () { pm.response.to.have.status(404); });",
-                  "const data = pm.response.json();",
-                  "pm.test('Error identifies the missing class', function () { pm.expect(data.error).to.eql('Class not found'); pm.expect(data.field).to.eql('classId'); });"
-                ]
-              }
+              "key": "category",
+              "value": "InvalidCategory"
             }
           ]
-        },
+        }
+      },
+      "response": [
         {
           "name": "GET Classes - Invalid Category",
-          "request": {
+          "originalRequest": {
             "method": "GET",
             "header": [],
             "url": {
@@ -425,24 +481,69 @@
               ]
             }
           },
-          "response": [],
-          "event": [
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
             {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status is 400', function () { pm.response.to.have.status(400); });",
-                  "const data = pm.response.json();",
-                  "pm.test('Invalid category is reported', function () { pm.expect(data).to.have.property('error'); });"
-                ]
-              }
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "121"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"79-SvEQ9fgWC4R1ekIoAzS68jGSzac\""
+            },
+            {
+              "key": "Date",
+              "value": "Mon, 14 Dec 2026 20:27:37 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
             }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": \"category must be one of: Yoga, Strength, Cardio, Cycling, Boxing, Pilates, CrossFit, Dance\",\n  \"field\": \"category\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "GET Class By ID - Success",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/classes/{{classId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "classes",
+            "{{classId}}"
           ]
-        },
+        }
+      },
+      "response": [
         {
           "name": "GET Class By ID - Success",
-          "request": {
+          "originalRequest": {
             "method": "GET",
             "header": [],
             "url": {
@@ -457,82 +558,69 @@
               ]
             }
           },
-          "response": [
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
             {
-              "name": "GET Class By ID - Success",
-              "originalRequest": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/classes/{{classId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "classes",
-                    "{{classId}}"
-                  ]
-                }
-              },
-              "status": "OK",
-              "code": 200,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "X-Powered-By",
-                  "value": "Express"
-                },
-                {
-                  "key": "Access-Control-Allow-Origin",
-                  "value": "*"
-                },
-                {
-                  "key": "Content-Type",
-                  "value": "application/json; charset=utf-8"
-                },
-                {
-                  "key": "Content-Length",
-                  "value": "465"
-                },
-                {
-                  "key": "ETag",
-                  "value": "W/\"1d1-c183aMVtHSoRHX0z/vr6f/txnG8\""
-                },
-                {
-                  "key": "Date",
-                  "value": "Mon, 14 Dec 2026 17:40:18 GMT"
-                },
-                {
-                  "key": "Connection",
-                  "value": "keep-alive"
-                },
-                {
-                  "key": "Keep-Alive",
-                  "value": "timeout=5"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"_id\": \"6b20138ffc35803a62241da3\",\n  \"name\": \"Sunrise Yoga Flow\",\n  \"category\": \"Yoga\",\n  \"level\": \"Beginner\",\n  \"coach\": \"Nour Hassan\",\n  \"day\": \"Sat\",\n  \"startTime\": \"07:00\",\n  \"durationMinutes\": 60,\n  \"price\": 250,\n  \"capacity\": 18,\n  \"room\": \"Studio A\",\n  \"description\": \"A slow flow to open the hips and wake the spine before the day starts.\",\n  \"image\": \"/assets/img/classes/class-sunrise-yoga-flow.webp\",\n  \"isActive\": true,\n  \"__v\": 0,\n  \"createdAt\": \"2026-12-14T16:04:31.466Z\",\n  \"updatedAt\": \"2026-12-14T16:04:31.466Z\"\n}"
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "465"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"1d1-c183aMVtHSoRHX0z/vr6f/txnG8\""
+            },
+            {
+              "key": "Date",
+              "value": "Mon, 14 Dec 2026 17:40:18 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
             }
           ],
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
-                  "const data = pm.response.json();",
-                  "pm.test('Response is a class document', function () { pm.expect(data).to.have.property('_id'); pm.expect(data).to.have.property('name'); });"
-                ]
-              }
-            }
+          "cookie": [],
+          "body": "{\n  \"_id\": \"6b20138ffc35803a62241da3\",\n  \"name\": \"Sunrise Yoga Flow\",\n  \"category\": \"Yoga\",\n  \"level\": \"Beginner\",\n  \"coach\": \"Nour Hassan\",\n  \"day\": \"Sat\",\n  \"startTime\": \"07:00\",\n  \"durationMinutes\": 60,\n  \"price\": 250,\n  \"capacity\": 18,\n  \"room\": \"Studio A\",\n  \"description\": \"A slow flow to open the hips and wake the spine before the day starts.\",\n  \"image\": \"/assets/img/classes/class-sunrise-yoga-flow.webp\",\n  \"isActive\": true,\n  \"__v\": 0,\n  \"createdAt\": \"2026-12-14T16:04:31.466Z\",\n  \"updatedAt\": \"2026-12-14T16:04:31.466Z\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "GET Class By ID - Invalid ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/classes/12345",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "classes",
+            "12345"
           ]
-        },
+        }
+      },
+      "response": [
         {
           "name": "GET Class By ID - Invalid ID",
-          "request": {
+          "originalRequest": {
             "method": "GET",
             "header": [],
             "url": {
@@ -547,87 +635,95 @@
               ]
             }
           },
-          "response": [
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
             {
-              "name": "GET Class By ID - Invalid ID",
-              "originalRequest": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/classes/12345",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "classes",
-                    "12345"
-                  ]
-                }
-              },
-              "status": "Bad Request",
-              "code": 400,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "X-Powered-By",
-                  "value": "Express"
-                },
-                {
-                  "key": "Access-Control-Allow-Origin",
-                  "value": "*"
-                },
-                {
-                  "key": "Content-Type",
-                  "value": "application/json; charset=utf-8"
-                },
-                {
-                  "key": "Content-Length",
-                  "value": "41"
-                },
-                {
-                  "key": "ETag",
-                  "value": "W/\"29-bUXRlzI2a9ElXhTokmS2rNgsZWs\""
-                },
-                {
-                  "key": "Date",
-                  "value": "Mon, 14 Dec 2026 17:41:01 GMT"
-                },
-                {
-                  "key": "Connection",
-                  "value": "keep-alive"
-                },
-                {
-                  "key": "Keep-Alive",
-                  "value": "timeout=5"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"error\": \"Invalid class id\",\n  \"field\": \"id\"\n}"
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "41"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"29-bUXRlzI2a9ElXhTokmS2rNgsZWs\""
+            },
+            {
+              "key": "Date",
+              "value": "Mon, 14 Dec 2026 17:41:01 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
             }
           ],
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status is 400', function () { pm.response.to.have.status(400); });",
-                  "const data = pm.response.json();",
-                  "pm.test('Malformed id is reported', function () { pm.expect(data).to.have.property('error'); });"
-                ]
-              }
+          "cookie": [],
+          "body": "{\n  \"error\": \"Invalid class id\",\n  \"field\": \"id\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "POST Classes - Success",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json();",
+              "",
+              "pm.environment.set(\"classId\", data._id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"Postman Test Class\",\r\n  \"category\": \"Yoga\",\r\n  \"level\": \"Beginner\",\r\n  \"coach\": \"Ahmed Test\",\r\n  \"day\": \"Sun\",\r\n  \"startTime\": \"10:00\",\r\n  \"durationMinutes\": 60,\r\n  \"price\": 200,\r\n  \"capacity\": 15,\r\n  \"room\": \"Studio B\",\r\n  \"description\": \"Class created for API testing\",\r\n  \"image\": \"/assets/img/classes/class-sunrise-yoga-flow.webp\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
             }
-          ]
+          }
         },
+        "url": {
+          "raw": "{{baseUrl}}/api/classes",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "classes"
+          ]
+        }
+      },
+      "response": [
         {
           "name": "POST Classes - Success",
-          "request": {
+          "originalRequest": {
             "method": "POST",
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"{{testClassName}}\",\n  \"category\": \"Yoga\",\n  \"level\": \"Beginner\",\n  \"coach\": \"Ahmed Test\",\n  \"day\": \"Sun\",\n  \"startTime\": \"10:00\",\n  \"durationMinutes\": 60,\n  \"price\": 200,\n  \"capacity\": 15,\n  \"room\": \"Studio B\",\n  \"description\": \"Class created for API testing\",\n  \"image\": \"/assets/img/classes/class-sunrise-yoga-flow.webp\"\n}",
+              "raw": "{\r\n  \"name\": \"Postman Test Class\",\r\n  \"category\": \"Yoga\",\r\n  \"level\": \"Beginner\",\r\n  \"coach\": \"Ahmed Test\",\r\n  \"day\": \"Sun\",\r\n  \"startTime\": \"10:00\",\r\n  \"durationMinutes\": 60,\r\n  \"price\": 200,\r\n  \"capacity\": 15,\r\n  \"room\": \"Studio B\",\r\n  \"description\": \"Class created for API testing\",\r\n  \"image\": \"/assets/img/classes/class-sunrise-yoga-flow.webp\"\r\n}\r\n",
               "options": {
                 "raw": {
                   "language": "json"
@@ -645,100 +741,77 @@
               ]
             }
           },
-          "response": [
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
             {
-              "name": "POST Classes - Success",
-              "originalRequest": {
-                "method": "POST",
-                "header": [],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\r\n  \"name\": \"Postman Test Class\",\r\n  \"category\": \"Yoga\",\r\n  \"level\": \"Beginner\",\r\n  \"coach\": \"Ahmed Test\",\r\n  \"day\": \"Sun\",\r\n  \"startTime\": \"10:00\",\r\n  \"durationMinutes\": 60,\r\n  \"price\": 200,\r\n  \"capacity\": 15,\r\n  \"room\": \"Studio B\",\r\n  \"description\": \"Class created for API testing\",\r\n  \"image\": \"/assets/img/classes/class-sunrise-yoga-flow.webp\"\r\n}\r\n",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                },
-                "url": {
-                  "raw": "{{baseUrl}}/api/classes",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "classes"
-                  ]
-                }
-              },
-              "status": "Created",
-              "code": 201,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "X-Powered-By",
-                  "value": "Express"
-                },
-                {
-                  "key": "Access-Control-Allow-Origin",
-                  "value": "*"
-                },
-                {
-                  "key": "Content-Type",
-                  "value": "application/json; charset=utf-8"
-                },
-                {
-                  "key": "Content-Length",
-                  "value": "424"
-                },
-                {
-                  "key": "ETag",
-                  "value": "W/\"1a8-UDoXvPaq/nZuD+ZNqYES5aq7xi4\""
-                },
-                {
-                  "key": "Date",
-                  "value": "Mon, 14 Dec 2026 17:42:15 GMT"
-                },
-                {
-                  "key": "Connection",
-                  "value": "keep-alive"
-                },
-                {
-                  "key": "Keep-Alive",
-                  "value": "timeout=5"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"name\": \"Postman Test Class\",\n  \"category\": \"Yoga\",\n  \"level\": \"Beginner\",\n  \"coach\": \"Ahmed Test\",\n  \"day\": \"Sun\",\n  \"startTime\": \"10:00\",\n  \"durationMinutes\": 60,\n  \"price\": 200,\n  \"capacity\": 15,\n  \"room\": \"Studio B\",\n  \"description\": \"Class created for API testing\",\n  \"image\": \"/assets/img/classes/class-sunrise-yoga-flow.webp\",\n  \"isActive\": true,\n  \"_id\": \"6b202a77507d277bca47c0e5\",\n  \"createdAt\": \"2026-12-14T17:42:15.298Z\",\n  \"updatedAt\": \"2026-12-14T17:42:15.298Z\",\n  \"__v\": 0\n}"
-            }
-          ],
-          "event": [
-            {
-              "listen": "prerequest",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.environment.set('testClassName', 'Postman Test Class ' + Date.now());"
-                ]
-              }
+              "key": "X-Powered-By",
+              "value": "Express"
             },
             {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status is 201', function () { pm.response.to.have.status(201); });",
-                  "const data = pm.response.json();",
-                  "pm.test('Created class has an id', function () { pm.expect(data).to.have.property('_id'); });",
-                  "if (data._id) { pm.environment.set('testClassId', data._id); }"
-                ]
-              }
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "64"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"40-gK/CT2yXNgb4QoHsffz3/lJdO7Y\""
+            },
+            {
+              "key": "Date",
+              "value": "Mon, 14 Dec 2026 20:26:57 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
             }
-          ]
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": \"A class with this name already exists\",\n  \"field\": \"name\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "POST Classes - Invalid Category",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"Invalid Category Test\",\r\n  \"category\": \"InvalidCategory\",\r\n  \"level\": \"Beginner\",\r\n  \"coach\": \"Ahmed Test\",\r\n  \"day\": \"Sun\",\r\n  \"startTime\": \"10:00\",\r\n  \"durationMinutes\": 60,\r\n  \"price\": 200,\r\n  \"capacity\": 15,\r\n  \"room\": \"Studio B\",\r\n  \"description\": \"Testing invalid category\",\r\n  \"image\": \"/assets/img/classes/class-sunrise-yoga-flow.webp\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
         },
+        "url": {
+          "raw": "{{baseUrl}}/api/classes",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "classes"
+          ]
+        }
+      },
+      "response": [
         {
           "name": "POST Classes - Invalid Category",
-          "request": {
+          "originalRequest": {
             "method": "POST",
             "header": [],
             "body": {
@@ -761,90 +834,78 @@
               ]
             }
           },
-          "response": [
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
             {
-              "name": "POST Classes - Invalid Category",
-              "originalRequest": {
-                "method": "POST",
-                "header": [],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\r\n  \"name\": \"Invalid Category Test\",\r\n  \"category\": \"InvalidCategory\",\r\n  \"level\": \"Beginner\",\r\n  \"coach\": \"Ahmed Test\",\r\n  \"day\": \"Sun\",\r\n  \"startTime\": \"10:00\",\r\n  \"durationMinutes\": 60,\r\n  \"price\": 200,\r\n  \"capacity\": 15,\r\n  \"room\": \"Studio B\",\r\n  \"description\": \"Testing invalid category\",\r\n  \"image\": \"/assets/img/classes/class-sunrise-yoga-flow.webp\"\r\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                },
-                "url": {
-                  "raw": "{{baseUrl}}/api/classes",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "classes"
-                  ]
-                }
-              },
-              "status": "Bad Request",
-              "code": 400,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "X-Powered-By",
-                  "value": "Express"
-                },
-                {
-                  "key": "Access-Control-Allow-Origin",
-                  "value": "*"
-                },
-                {
-                  "key": "Content-Type",
-                  "value": "application/json; charset=utf-8"
-                },
-                {
-                  "key": "Content-Length",
-                  "value": "95"
-                },
-                {
-                  "key": "ETag",
-                  "value": "W/\"5f-mkvw3x6vo1ug8CAwmpW1/rU2eTE\""
-                },
-                {
-                  "key": "Date",
-                  "value": "Mon, 14 Dec 2026 17:43:08 GMT"
-                },
-                {
-                  "key": "Connection",
-                  "value": "keep-alive"
-                },
-                {
-                  "key": "Keep-Alive",
-                  "value": "timeout=5"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"error\": \"`InvalidCategory` is not a valid enum value for path `category`.\",\n  \"field\": \"category\"\n}"
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "95"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"5f-mkvw3x6vo1ug8CAwmpW1/rU2eTE\""
+            },
+            {
+              "key": "Date",
+              "value": "Mon, 14 Dec 2026 17:43:08 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
             }
           ],
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status is 400', function () { pm.response.to.have.status(400); });",
-                  "const data = pm.response.json();",
-                  "pm.test('Invalid category is identified', function () { pm.expect(data).to.have.property('error'); });"
-                ]
-              }
+          "cookie": [],
+          "body": "{\n  \"error\": \"`InvalidCategory` is not a valid enum value for path `category`.\",\n  \"field\": \"category\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "PUT Classes - Success",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"price\": 250,\r\n  \"room\": \"Studio C\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
             }
-          ]
+          }
         },
+        "url": {
+          "raw": "{{baseUrl}}/api/classes/{{classId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "classes",
+            "{{classId}}"
+          ]
+        }
+      },
+      "response": [
         {
           "name": "PUT Classes - Success",
-          "request": {
+          "originalRequest": {
             "method": "PUT",
             "header": [],
             "body": {
@@ -857,107 +918,94 @@
               }
             },
             "url": {
-              "raw": "{{baseUrl}}/api/classes/{{testClassId}}",
+              "raw": "{{baseUrl}}/api/classes/{{classId}}",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
                 "classes",
-                "{{testClassId}}"
+                "{{classId}}"
               ]
             }
           },
-          "response": [
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
             {
-              "name": "PUT Classes - Success",
-              "originalRequest": {
-                "method": "PUT",
-                "header": [],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\r\n  \"price\": 250,\r\n  \"room\": \"Studio C\"\r\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                },
-                "url": {
-                  "raw": "{{baseUrl}}/api/classes/6b202a77507d277bca47c0e5",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "classes",
-                    "6b202a77507d277bca47c0e5"
-                  ]
-                }
-              },
-              "status": "OK",
-              "code": 200,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "X-Powered-By",
-                  "value": "Express"
-                },
-                {
-                  "key": "Access-Control-Allow-Origin",
-                  "value": "*"
-                },
-                {
-                  "key": "Content-Type",
-                  "value": "application/json; charset=utf-8"
-                },
-                {
-                  "key": "Content-Length",
-                  "value": "424"
-                },
-                {
-                  "key": "ETag",
-                  "value": "W/\"1a8-6s7zqwl8LpyjNGf41Ip0iAXbVOg\""
-                },
-                {
-                  "key": "Date",
-                  "value": "Mon, 14 Dec 2026 17:45:24 GMT"
-                },
-                {
-                  "key": "Connection",
-                  "value": "keep-alive"
-                },
-                {
-                  "key": "Keep-Alive",
-                  "value": "timeout=5"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"_id\": \"6b202a77507d277bca47c0e5\",\n  \"name\": \"Postman Test Class\",\n  \"category\": \"Yoga\",\n  \"level\": \"Beginner\",\n  \"coach\": \"Ahmed Test\",\n  \"day\": \"Sun\",\n  \"startTime\": \"10:00\",\n  \"durationMinutes\": 60,\n  \"price\": 250,\n  \"capacity\": 15,\n  \"room\": \"Studio C\",\n  \"description\": \"Class created for API testing\",\n  \"image\": \"/assets/img/classes/class-sunrise-yoga-flow.webp\",\n  \"isActive\": true,\n  \"createdAt\": \"2026-12-14T17:42:15.298Z\",\n  \"updatedAt\": \"2026-12-14T17:45:24.238Z\",\n  \"__v\": 0\n}"
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "465"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"1d1-FkF0+/f+WBppFOszofIQAhD1YC8\""
+            },
+            {
+              "key": "Date",
+              "value": "Mon, 14 Dec 2026 20:19:44 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
             }
           ],
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
-                  "const data = pm.response.json();",
-                  "pm.test('Updated class reflects the new price and room', function () { pm.expect(data.price).to.eql(250); pm.expect(data.room).to.eql('Studio C'); });"
-                ]
-              }
+          "cookie": [],
+          "body": "{\n  \"_id\": \"6b20138ffc35803a62241da3\",\n  \"name\": \"Sunrise Yoga Flow\",\n  \"category\": \"Yoga\",\n  \"level\": \"Beginner\",\n  \"coach\": \"Nour Hassan\",\n  \"day\": \"Sat\",\n  \"startTime\": \"07:00\",\n  \"durationMinutes\": 60,\n  \"price\": 250,\n  \"capacity\": 18,\n  \"room\": \"Studio C\",\n  \"description\": \"A slow flow to open the hips and wake the spine before the day starts.\",\n  \"image\": \"/assets/img/classes/class-sunrise-yoga-flow.webp\",\n  \"isActive\": true,\n  \"__v\": 0,\n  \"createdAt\": \"2026-12-14T16:04:31.466Z\",\n  \"updatedAt\": \"2026-12-14T20:19:44.236Z\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "PUT - Failure",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"price\": -10\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
             }
-          ]
+          }
         },
+        "url": {
+          "raw": "{{baseUrl}}/api/classes/{{classId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "classes",
+            "{{classId}}"
+          ]
+        }
+      },
+      "response": [
         {
-          "name": "PUT Classes - Invalid Price",
-          "request": {
+          "name": "PUT - Failure",
+          "originalRequest": {
             "method": "PUT",
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"price\": -10\n}",
+              "raw": "{\r\n  \"price\": -10\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -965,192 +1013,157 @@
               }
             },
             "url": {
-              "raw": "{{baseUrl}}/api/classes/{{testClassId}}",
+              "raw": "{{baseUrl}}/api/classes/{{classId}}",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
                 "classes",
-                "{{testClassId}}"
+                "{{classId}}"
               ]
             }
           },
-          "response": [
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
             {
-              "name": "PUT - Failure",
-              "originalRequest": {
-                "method": "PUT",
-                "header": [],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\r\n  \"price\": -10\r\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                },
-                "url": {
-                  "raw": "{{baseUrl}}/api/classes/6b202a77507d277bca47c0e5",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "classes",
-                    "6b202a77507d277bca47c0e5"
-                  ]
-                }
-              },
-              "status": "Bad Request",
-              "code": 400,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "X-Powered-By",
-                  "value": "Express"
-                },
-                {
-                  "key": "Access-Control-Allow-Origin",
-                  "value": "*"
-                },
-                {
-                  "key": "Content-Type",
-                  "value": "application/json; charset=utf-8"
-                },
-                {
-                  "key": "Content-Length",
-                  "value": "86"
-                },
-                {
-                  "key": "ETag",
-                  "value": "W/\"56-Kp5nOJg4a11Vra9Yt65LTeDCt2Y\""
-                },
-                {
-                  "key": "Date",
-                  "value": "Mon, 14 Dec 2026 17:46:41 GMT"
-                },
-                {
-                  "key": "Connection",
-                  "value": "keep-alive"
-                },
-                {
-                  "key": "Keep-Alive",
-                  "value": "timeout=5"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"error\": \"Path `price` (-10) is less than minimum allowed value (0).\",\n  \"field\": \"price\"\n}"
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "40"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"28-fTiJl/mteLbO6Kz8h+r1RvHWYsA\""
+            },
+            {
+              "key": "Date",
+              "value": "Mon, 14 Dec 2026 20:33:34 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
             }
           ],
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status is 400', function () { pm.response.to.have.status(400); });",
-                  "const data = pm.response.json();",
-                  "pm.test('Invalid price is rejected', function () { pm.expect(data).to.have.property('error'); });"
-                ]
-              }
-            }
+          "cookie": [],
+          "body": "{\n  \"error\": \"Class not found\",\n  \"field\": \"id\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "DELETE - Success",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/classes/{{classId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "classes",
+            "{{classId}}"
           ]
-        },
+        }
+      },
+      "response": [
         {
-          "name": "DELETE Classes - Success",
-          "request": {
+          "name": "DELETE - Success",
+          "originalRequest": {
             "method": "DELETE",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/classes/{{testClassId}}",
+              "raw": "{{baseUrl}}/api/classes/{{classId}}",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
                 "classes",
-                "{{testClassId}}"
+                "{{classId}}"
               ]
             }
           },
-          "response": [
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
             {
-              "name": "DELETE - Success",
-              "originalRequest": {
-                "method": "DELETE",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/classes/6b202a77507d277bca47c0e5",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "classes",
-                    "6b202a77507d277bca47c0e5"
-                  ]
-                }
-              },
-              "status": "OK",
-              "code": 200,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "X-Powered-By",
-                  "value": "Express"
-                },
-                {
-                  "key": "Access-Control-Allow-Origin",
-                  "value": "*"
-                },
-                {
-                  "key": "Content-Type",
-                  "value": "application/json; charset=utf-8"
-                },
-                {
-                  "key": "Content-Length",
-                  "value": "59"
-                },
-                {
-                  "key": "ETag",
-                  "value": "W/\"3b-rRr+jKAJZYOZBmI9eYH2EcpDMnU\""
-                },
-                {
-                  "key": "Date",
-                  "value": "Mon, 14 Dec 2026 17:47:39 GMT"
-                },
-                {
-                  "key": "Connection",
-                  "value": "keep-alive"
-                },
-                {
-                  "key": "Keep-Alive",
-                  "value": "timeout=5"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"message\": \"Class deleted\",\n  \"id\": \"6b202a77507d277bca47c0e5\"\n}"
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "59"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"3b-3I+P2xbu6MqOmvnIDYlsaOGViYU\""
+            },
+            {
+              "key": "Date",
+              "value": "Mon, 14 Dec 2026 20:21:41 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
             }
           ],
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
-                  "const data = pm.response.json();",
-                  "pm.test('Delete response confirms success', function () { pm.expect(data.message).to.be.a('string'); });"
-                ]
-              }
-            }
+          "cookie": [],
+          "body": "{\n  \"message\": \"Class deleted\",\n  \"id\": \"6b20138ffc35803a62241da3\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "DELETE Classes - Failure.",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/classes/12345",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "classes",
+            "12345"
           ]
-        },
+        }
+      },
+      "response": [
         {
-          "name": "DELETE Classes - Invalid ID",
-          "request": {
+          "name": "DELETE Classes - Failure.",
+          "originalRequest": {
             "method": "DELETE",
             "header": [],
             "url": {
@@ -1165,89 +1178,165 @@
               ]
             }
           },
-          "response": [
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
             {
-              "name": "DELETE Classes - Failure.",
-              "originalRequest": {
-                "method": "DELETE",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/classes/12345",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "classes",
-                    "12345"
-                  ]
-                }
-              },
-              "status": "Bad Request",
-              "code": 400,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "X-Powered-By",
-                  "value": "Express"
-                },
-                {
-                  "key": "Access-Control-Allow-Origin",
-                  "value": "*"
-                },
-                {
-                  "key": "Content-Type",
-                  "value": "application/json; charset=utf-8"
-                },
-                {
-                  "key": "Content-Length",
-                  "value": "41"
-                },
-                {
-                  "key": "ETag",
-                  "value": "W/\"29-bUXRlzI2a9ElXhTokmS2rNgsZWs\""
-                },
-                {
-                  "key": "Date",
-                  "value": "Mon, 14 Dec 2026 17:48:26 GMT"
-                },
-                {
-                  "key": "Connection",
-                  "value": "keep-alive"
-                },
-                {
-                  "key": "Keep-Alive",
-                  "value": "timeout=5"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"error\": \"Invalid class id\",\n  \"field\": \"id\"\n}"
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "41"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"29-bUXRlzI2a9ElXhTokmS2rNgsZWs\""
+            },
+            {
+              "key": "Date",
+              "value": "Mon, 14 Dec 2026 17:48:26 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
             }
           ],
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status is 400', function () { pm.response.to.have.status(400); });",
-                  "const data = pm.response.json();",
-                  "pm.test('Malformed id is rejected', function () { pm.expect(data).to.have.property('error'); });"
-                ]
-              }
-            }
-          ]
+          "cookie": [],
+          "body": "{\n  \"error\": \"Invalid class id\",\n  \"field\": \"id\"\n}"
         }
       ]
     },
     {
-      "name": "Manual test - MongoDB offline",
-      "item": [
+      "name": "GET Class By ID - Not Found",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/classes/000000000000000000000000",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "classes",
+            "000000000000000000000000"
+          ]
+        }
+      },
+      "response": [
         {
-          "name": "GET Bookings - Failure (MongoDB Offline)",
-          "request": {
+          "name": "GET Class By ID - Not Found",
+          "originalRequest": {
             "method": "GET",
             "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/classes/000000000000000000000000",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "classes",
+                "000000000000000000000000"
+              ]
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "40"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"28-fTiJl/mteLbO6Kz8h+r1RvHWYsA\""
+            },
+            {
+              "key": "Date",
+              "value": "Mon, 14 Dec 2026 20:28:31 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": \"Class not found\",\n  \"field\": \"id\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "POST Bookings - Class Not Found",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"fullName\": \"Ahmed Test\",\r\n  \"email\": \"ahmed@example.com\",\r\n  \"phone\": \"01112345678\",\r\n  \"classId\": \"000000000000000000000000\",\r\n  \"preferredDate\": \"2027-01-01\",\r\n  \"spots\": 2,\r\n  \"notes\": \"Testing missing class\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/bookings",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "bookings"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "POST Bookings - Class Not Found",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"fullName\": \"Ahmed Test\",\r\n  \"email\": \"ahmed@example.com\",\r\n  \"phone\": \"01112345678\",\r\n  \"classId\": \"000000000000000000000000\",\r\n  \"preferredDate\": \"2027-01-01\",\r\n  \"spots\": 2,\r\n  \"notes\": \"Testing missing class\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{baseUrl}}/api/bookings",
               "host": [
@@ -1257,80 +1346,47 @@
                 "api",
                 "bookings"
               ]
-            },
-            "description": "MANUAL TEST ONLY. Stop MongoDB, then send this request. Expected: 500 JSON error. Restart MongoDB before running the normal collection. Do not run this request while the database is connected."
+            }
           },
-          "response": [
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
             {
-              "name": "GET Bookings - Success",
-              "originalRequest": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/bookings",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "bookings"
-                  ]
-                }
-              },
-              "status": "OK",
-              "code": 200,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "X-Powered-By",
-                  "value": "Express"
-                },
-                {
-                  "key": "Access-Control-Allow-Origin",
-                  "value": "*"
-                },
-                {
-                  "key": "Content-Type",
-                  "value": "application/json; charset=utf-8"
-                },
-                {
-                  "key": "Content-Length",
-                  "value": "366"
-                },
-                {
-                  "key": "ETag",
-                  "value": "W/\"16e-PP/hYsHZ+8EqTZeF2ujUJxMHoHk\""
-                },
-                {
-                  "key": "Date",
-                  "value": "Mon, 14 Dec 2026 17:29:02 GMT"
-                },
-                {
-                  "key": "Connection",
-                  "value": "keep-alive"
-                },
-                {
-                  "key": "Keep-Alive",
-                  "value": "timeout=5"
-                }
-              ],
-              "cookie": [],
-              "body": "[\n  {\n    \"_id\": \"6b202357507d277bca47c0d8\",\n    \"fullName\": \"Mohammed Adel\",\n    \"email\": \"mohammed@example.com\",\n    \"phone\": \"01012345678\",\n    \"classId\": \"6b20138ffc35803a62241da3\",\n    \"className\": \"Sunrise Yoga Flow\",\n    \"preferredDate\": \"2026-12-15T00:00:00.000Z\",\n    \"spots\": 1,\n    \"notes\": \"Test booking\",\n    \"status\": \"pending\",\n    \"createdAt\": \"2026-12-14T17:11:51.359Z\",\n    \"updatedAt\": \"2026-12-14T17:11:51.359Z\",\n    \"__v\": 0\n  }\n]"
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "45"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"2d-LJT8ygCpI38hO7zZATRMiSQLguI\""
+            },
+            {
+              "key": "Date",
+              "value": "Mon, 14 Dec 2026 20:29:29 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
             }
           ],
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status is 500 when MongoDB is unavailable', function () { pm.response.to.have.status(500); });",
-                  "const data = pm.response.json();",
-                  "pm.test('Failure response is JSON with an error', function () { pm.expect(data).to.have.property('error'); });"
-                ]
-              }
-            }
-          ]
+          "cookie": [],
+          "body": "{\n  \"error\": \"Class not found\",\n  \"field\": \"classId\"\n}"
         }
       ]
     }
@@ -1343,39 +1399,8 @@
     },
     {
       "key": "classId",
-      "value": "",
+      "value": "6b20138ffc35803a62241da3",
       "type": "string"
-    },
-    {
-      "key": "testClassId",
-      "value": "",
-      "type": "string"
-    },
-    {
-      "key": "testClassName",
-      "value": "",
-      "type": "string"
-    },
-    {
-      "key": "futureDate",
-      "value": "",
-      "type": "string"
-    }
-  ],
-  "event": [
-    {
-      "listen": "prerequest",
-      "script": {
-        "type": "text/javascript",
-        "exec": [
-          "const d = new Date();",
-          "d.setDate(d.getDate() + 1);",
-          "const yyyy = d.getFullYear();",
-          "const mm = String(d.getMonth() + 1).padStart(2, '0');",
-          "const dd = String(d.getDate()).padStart(2, '0');",
-          "pm.environment.set('futureDate', `${yyyy}-${mm}-${dd}`);"
-        ]
-      }
     }
   ]
 }
