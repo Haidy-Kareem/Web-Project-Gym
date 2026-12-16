@@ -1,17 +1,4 @@
 <!DOCTYPE html>
-<!--
-  index.html - Home page (the Figma landing page, light theme)
-  Owner: Member 1: doctype, head, header and nav, hero, and the first card row
-  after the hero (the four-photo strip). Member 2 builds every section below the
-  strip. Member 3 owns the dark theme. Member 5 adds
-  the container ids and the script tags for home.js.
-
-  The geometry below is measured from the Figma frame, not guessed: frame 1280
-  wide, hero photo 1280 x 785, the about band 478, an 80 px text margin, and the
-  four strip cards 254 x 373 with a 38 gap and a 75 px margin.
-  docs/design-tokens.md records how each number was read and what is still
-  missing.
--->
 <html lang="en">
 <head>
   <!-- Photos are local files in assets/img, from Unsplash (free licence), cropped to the frame sizes. -->
@@ -28,7 +15,6 @@
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="stylesheet" href="assets/css/home.css">
 
-  <!-- Member 3: the three-line inline theme script goes here, before first paint. -->
   <script>
     var t; try { t = localStorage.getItem('forge-theme'); } catch (e) {}
     var d = matchMedia('(prefers-color-scheme: dark)').matches;
@@ -53,7 +39,6 @@
 
       <a class="site-header__book" href="bookings.html">Book Now</a>
 
-      <!-- Member 3: the dark theme and the theme toggle, fixed to the bottom left and outside the measured layout. -->
     </div>
   </header>
 
@@ -97,9 +82,7 @@
       </div>
     </section>
 
-    <!-- First card row after the hero: four cards, 254 x 373, 38 apart, 75 margin.
-         assets/js/home.js (Member 5) fills the [data-class-row] cards from GET /api/classes.
-         It should replace only the photo and the label, so the card boxes never move. -->
+    
     <section class="strip" aria-labelledby="strip-title">
       <h2 class="visually-hidden" id="strip-title">Class categories</h2>
       <div class="strip__grid" data-class-row>
@@ -122,8 +105,7 @@
       </div>
     </section>
 
-    <!-- Member 2: amenities, frame y 1636-2491. Three rows: 3 + 4 + 4 items. Text uses only facts from the copy sheet, the class table and the footer; no facilities are claimed beyond them.
-         Member 3: the dark frame only has rows 1 and 2. -->
+  
     <section class="amenities" aria-labelledby="amenities-title">
       <div class="amenities__intro">
         <p class="amenities__eyebrow">Amenities</p>
@@ -220,14 +202,12 @@
       </div>
     </section>
 
-    <!-- Member 2: testimonials, frame y 3041-3508. Card 1 is the section 12.5 member quote. Card 2 is a gym note from the 12.5 copy (CTA band), not a member review, until the team supplies a second approved quote. Arrows and dots are decorative. -->
     <section class="quotes" aria-labelledby="quotes-title">
       <p class="quotes__eyebrow">Testimonials</p>
       <h2 class="quotes__title" id="quotes-title">What our members say</h2>
       <button class="quotes__arrow quotes__arrow--prev" type="button" aria-label="Previous review" data-quote-prev><svg viewBox="0 0 35 35" width="35" height="35" aria-hidden="true"><circle cx="17.5" cy="17.5" r="14.2"/><path d="M24 17.5H11M16 12l-5 5.5 5 5.5"/></svg></button>
       <button class="quotes__arrow quotes__arrow--next" type="button" aria-label="Next review" data-quote-next><svg viewBox="0 0 35 35" width="35" height="35" aria-hidden="true"><circle cx="17.5" cy="17.5" r="14.2"/><path d="M11 17.5h13M19 12l5 5.5-5 5.5"/></svg></button>
-      <!-- Member 2: the review in card 1 rotates with assets/js/quotes.js. The card, its
-           coordinates and card 2 (the free-first-class note) do not move; only the text changes. -->
+     
       <figure class="quote quote--1">
         <img class="quote__bg" src="assets/img/testimonials/card-bg.webp" alt="" width="542" height="229" onerror="this.onerror=null;this.src='assets/img/testimonials/card-bg.jpg'">
         <span class="quote__avatar quote__avatar--initial" data-quote-avatar aria-hidden="true">Y</span>
@@ -253,7 +233,6 @@
       <div class="quotes__dots" role="group" aria-label="Choose a review"><button type="button" class="quotes__dot" aria-label="Review 1" aria-pressed="true"><i class="is-active"></i></button><button type="button" class="quotes__dot" aria-label="Review 2" aria-pressed="false"><i></i></button><button type="button" class="quotes__dot" aria-label="Review 3" aria-pressed="false"><i></i></button><button type="button" class="quotes__dot" aria-label="Review 4" aria-pressed="false"><i></i></button></div>
     </section>
 
-    <!-- Member 2: service offerings, frame y 3508-4446. The side photos bleed off the page on purpose. -->
     <section class="services" aria-labelledby="services-title">
       <p class="services__eyebrow">Our Services</p>
       <h2 class="services__title" id="services-title">Explore Our Range of Training</h2>
@@ -266,7 +245,6 @@
       <a class="services__location" href="#contact">Find your<br>location</a>
     </section>
 
-    <!-- Member 2: newsletter band, frame y 4446-4612. The footer overlaps its last 56px, as in the frame. -->
     <section class="join" aria-labelledby="join-title">
       <div class="join__panel">
         <h2 class="join__text" id="join-title">Ready to start? Your first session is free.<br>Choose a class and save your spot today.</h2>
@@ -275,7 +253,6 @@
     </section>
   </main>
 
-  <!-- Member 2: footer, frame y 4612-4888. Contact details are the 12.5 copy sheet; the phone number is a placeholder. -->
   <footer id="contact" class="site-footer">
     <a class="site-footer__logo" href="index.html">Forge</a>
     <ul class="site-footer__col site-footer__col--1">
