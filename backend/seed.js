@@ -1,6 +1,4 @@
-// backend/seed.js - owner: Member 2.
-// Empties the classes collection and inserts data.js, so running it twice still leaves 12.
-// Bookings are not touched.
+
 import 'dotenv/config';
 import mongoose from 'mongoose';
 import Class from './models/Class.js';
