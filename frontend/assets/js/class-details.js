@@ -40,7 +40,7 @@
   }
 
   // ---- States ----
-  function showNotFound(title, text) {
+  function showNotFound(title, text, buttonLabel) {
     hero.hidden = true;
     details.hidden = true;
     statusLine.hidden = true;
@@ -50,7 +50,7 @@
       <div class="empty-state">
         <h1 class="empty-state__title">${escapeHTML(title)}</h1>
         <p class="empty-state__text">${escapeHTML(text)}</p>
-        <a class="btn btn--primary" href="classes.html">Back to classes</a>
+        <a class="btn btn--primary" href="classes.html">${escapeHTML(buttonLabel || 'Back to classes')}</a>
       </div>`;
     main.appendChild(box);
     document.title = title + ' | ' + SITE_NAME;
@@ -119,8 +119,17 @@
   // ---- Start ----
   async function init() {
     const id = new URLSearchParams(location.search).get('id');
+    // No id at all: the visitor arrived here without picking a class.
+    if (!id) {
+      showNotFound(
+        'Pick a class to see its details',
+        'Choose a class from the timetable to see its coach, schedule, price and what to bring.',
+        'Browse classes'
+      );
+      return;
+    }
     // A MongoDB id is 24 hex characters. Check before calling the server.
-    if (!id || !/^[a-f0-9]{24}$/i.test(id)) {
+    if (!/^[a-f0-9]{24}$/i.test(id)) {
       showNotFound('We could not find that class', 'The link may be wrong or the class may have been removed.');
       return;
     }
