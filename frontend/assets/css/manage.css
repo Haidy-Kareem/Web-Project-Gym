@@ -1,6 +1,4 @@
-/* manage.css - owner: Member 6 (the Manage page).
-   Only what base.css does not cover: the page band, the table wrapper, the side panel.
-   Buttons, fields, table, dialog, toast and empty state come from base.css. */
+
 
 /* The shared [hidden] attribute loses to display rules such as .empty-state { display: flex }, so restore it for the elements manage.js hides. */
 .manage [hidden],
@@ -9,9 +7,7 @@
   display: none;
 }
 
-/* A. Page header band. The site header is absolutely positioned 135px tall, so the band starts below it (same approach as details.css).
-   The band takes --surface-2, so it is #ececec in light and #373a40 in dark and stays visible against the page
-   background in both. --ink and --ink-muted flip with the theme, so the title and the lead stay readable. */
+
 .manage__hero {
   padding-top: 135px;
   background-color: var(--surface-2);
