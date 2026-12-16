@@ -24,7 +24,7 @@ Users can filter the available classes using:
 
 - **Category filter:** Eight categories: Yoga, Strength, Cardio, Cycling, Boxing, Pilates, CrossFit, and Dance.
 - **Level filter:** Beginner, Intermediate, Advanced, and All levels.
-- **Search:** Searches class names, coaches, and categories.
+- **Search:** Searches class names and coaches.
 - **Clear Filters:** Resets all filters and displays the available classes again.
 
 ## 4. Results Count

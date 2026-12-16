@@ -72,3 +72,14 @@ The following status codes were verified using Postman:
 | PUT /api/classes/:id – Invalid Price | 400 |
 | DELETE /api/classes/:id – Success | 200 |
 | DELETE /api/classes/:id – Invalid ID | 400 |
+
+
+## Postman collection
+
+The exported collection is `backend/postman/Gym-Website-API-Tests.json` and the matching environment is `backend/postman/New-Environment.postman_environment.json`.
+
+The collection contains 14 requests:
+- 13 requests in **Run with MongoDB connected**, including a success and a failure case for each route that can be tested while the database is running.
+- 1 manual `GET /api/bookings` failure request in **Manual test - MongoDB offline**. Stop MongoDB before sending it; the expected response is `500` with a JSON error. Restart MongoDB before running the normal folder.
+
+The collection captures `classId` from `GET /api/classes`, captures `testClassId` from `POST /api/classes`, and uses those values for the later booking, update, and delete requests. The booking date is generated as tomorrow when the collection runs, so it does not become stale.

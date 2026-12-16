@@ -173,10 +173,69 @@
   margin-bottom: var(--space-3);
 }
 
+/* Footer: Home positions it on a 1280px canvas; here it flows normally. */
 .site-footer {
-  padding-block: var(--space-6);
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-5);
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  min-height: 276px;
+  padding: var(--space-7) max(var(--space-4), calc((100% - var(--container-max)) / 2));
   background: var(--surface-2);
   color: var(--ink);
+}
+
+.site-footer > *,
+.site-footer__contact > * {
+  position: static;
+}
+
+/* Home's dark band is absolute at top:189px; on this flowing footer it
+   would sit on top of the text, so it is turned off here. */
+.site-footer::after {
+  display: none;
+}
+
+.site-footer__contact {
+  width: auto;
+  height: auto;
+}
+
+.site-footer__contact strong {
+  display: block;
+}
+
+/* The phone and address icons are ::before pseudo-elements positioned
+   against their span, so the spans must be positioned again. */
+.site-footer__contact > span {
+  position: relative;
+  left: auto;
+  top: auto;
+  display: block;
+  padding-left: 22px;
+  margin-top: var(--space-3);
+}
+
+.site-footer__contact span::before {
+  left: 0;
+}
+
+/* The copyright line was light text for Home's dark band. */
+.site-footer__copy {
+  flex: 1 1 100%;
+  color: var(--ink-muted);
+  font-size: var(--text-small);
+  line-height: 1.5;
+}
+
+.site-footer__social span {
+  background: var(--ink);
+  color: var(--bg);
 }
 
 @media (max-width: 900px) {
@@ -230,4 +289,3 @@
   background: var(--line);
 }
 .class-card .card__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
-
