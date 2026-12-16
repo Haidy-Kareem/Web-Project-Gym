@@ -290,8 +290,8 @@ body {
 .join__button { position: absolute; left: 663.5px; top: 62px; width: 350px; height: 42px; display: grid; place-items: center; background: var(--home-button, #1d1d1d); color: var(--home-button-ink, #fff); font: 600 15px/25.41px var(--font-body); }
 
 /* Footer: y 4612-4888, the same in both themes */
-.site-footer { height: 276px; background: #fff; color: var(--ink-footer); font: 400 16px/22px var(--font-body); z-index: 1; }
-.site-footer::after { content: ""; position: absolute; left: 0; top: 189px; width: 1280px; height: 87px; background: #23262d; }
+.site-footer { height: 336px; background: #fff; color: var(--ink-footer); font: 400 16px/22px var(--font-body); z-index: 1; }
+.site-footer::after { content: ""; position: absolute; left: 0; top: 189px; width: 1280px; height: 147px; background: #23262d; }
 .site-footer__logo { left: 70px; top: 68px; width: 111px; height: 53px; font: 400 40px/53px "Playfair Display SC", Georgia, serif; }
 .site-footer__col { top: 38px; display: grid; grid-auto-rows: 22px; row-gap: 24px; white-space: nowrap; }
 .site-footer__col--1 { left: 321px; }
@@ -375,3 +375,6 @@ body:has(.classes-page) .site-header__inner::after,
 body:has(.bookings) .site-header__inner::after,
 body:has(.manage__hero) .site-header__inner::after,
 body:has(.details__hero[hidden]) .site-header__inner::after { background: var(--line); }
+
+/* The theme toggle is fixed to the bottom left, so the footer keeps 60px of empty
+   dark band under the copyright line; the button then floats over nothing. */

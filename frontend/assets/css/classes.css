@@ -185,7 +185,7 @@
   width: 100%;
   height: auto;
   min-height: 276px;
-  padding: var(--space-7) max(var(--space-4), calc((100% - var(--container-max)) / 2));
+  padding: var(--space-7) max(var(--space-4), calc((100% - var(--container-max)) / 2)) calc(var(--space-7) + 60px);
   background: var(--surface-2);
   color: var(--ink);
 }
