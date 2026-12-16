@@ -174,9 +174,28 @@
 }
 
 .site-footer {
-  padding-block: var(--space-6);
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-5);
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  min-height: 276px;
+  padding: var(--space-7) max(var(--space-4), calc((100% - var(--container-max)) / 2));
   background: var(--surface-2);
   color: var(--ink);
+}
+
+.site-footer > *,
+.site-footer__contact > * {
+  position: static;
+}
+
+.site-footer::after {
+  width: 100%;
 }
 
 @media (max-width: 900px) {
